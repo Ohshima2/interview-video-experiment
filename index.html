@@ -244,7 +244,7 @@
           <tr><td>条件9</td><td>なし（ロボットなし）</td><td>―</td><td>―</td><td>assets/video-9.mp4</td></tr>
         </table>
         <p class="small">提示順は、条件9（ロボットなし）を必ず最初に提示し、その後 LOVOT条件1〜4 と Sota条件5〜8 のどちらを先に提示するかを参加者ごとにランダムに割り当て（カウンタバランス）、各ロボットの4映像内では順序をランダム化します。割当てはCSVの <b>order_group</b> 列に lovot_first／sota_first として記録されます。映像は字幕入りの通常映像のみを使用します（ぼかし加工版は使用しません）。</p>
-        <p class="small">参加者には「映像1」〜「映像9」とだけ表示されます。CSVには、属性、各ロボットの映像が始まる前に写真を提示して、そのロボットについてのみ聞く認知・接触経験（どちらのロボットも、登場する前に写真を見せて、印象の質問の前にそのロボットについて2項目。lovot_familiarity／sota_familiarity／lovot_contact／sota_contact）、性格10項目（tipi01〜10、7件法）とBig Five得点（personality_extraversion／agreeableness／conscientiousness／neuroticism／openness、各1〜7の平均、逆転項目は反転済み）、ロボットなし映像の後に写真で提示したロボット（pre_robot_type：lovot／sota）についての事前の印象自由記述と期待3項目（pre_impression_free_text、pre_expect1〜3）が記録されます。後半に登場するロボットについても、最初に登場するロボットとまったく同じ質問（写真提示時の認知・接触経験2項目、印象の自由記述、期待3項目、Godspeed24項目）を行い、second_pre_robot_type、second_pre_impression_free_text、second_pre_expect1〜3 に記録されます。条件番号ごとには「説明のしやすさ」等の回答、共感の向き（condN_empathy_direction：professor／student／neutral、条件9は空欄）、どの程度共感していると感じたか（condN_empathy_degree：1〜5、条件9は空欄）とその理由の自由記述（condN_empathy_reason_free_text）、再生回数・一時停止・シーク・視聴秒数、マウス軌跡の要約（サンプル数・平均位置・左/中央/右の滞留割合）が記録され、Godspeedは、事前（各ロボットの登場前に写真を提示して実施。lovot_pre_gs01〜24／sota_pre_gs01〜24）と事後（すべての映像の視聴後に実施。lovot_post_gs01〜24／sota_post_gs01〜24）に分けてロボット別に記録され、最後に映像間の違いへの気づきの自由記述（final_difference_free_text）が記録されます。印象・期待・Godspeedの事前質問は、LOVOT・Sotaの両方について、同じ内容・同じ順序で、各ロボットの登場前に写真を提示して聞きます（Godspeedは自由記述の後に置き、自由記述が形容詞に引っ張られないようにしています）。事後Godspeedの後に、話しやすさについての事後質問は行いません（事後Godspeed画面では、各ロボットの写真をそのロボットの項目の上部に表示します）。事後Godspeedと最後の自由記述は、映像に先に登場したロボットから順に表示します（LOVOT先行の参加者はLOVOT→Sota、Sota先行の参加者はSota→LOVOT。順序はorder_groupから判別できます）。各画面には「前の画面に戻る」ボタンがあり、参加者は前の画面に戻って回答を修正できます（入力済みの回答・視聴記録・マウス軌跡は保持されます。完了画面からも、送信前であれば戻って修正できます。送信が完了した後は、前の画面に戻って回答を修正することはできません）。「面談の場面（リラックス効果を目的としてコミュニケーションロボットが導入されています）」の説明は、各ロボットの写真提示時（事前）に表示し、説明画面では表示しません。映像ファイルは再生開始に必要な情報をファイル先頭に配置し（faststart）、画面表示と同時に先読みします。再生前は黒いposter画像で黒画面にし、古い映像の静止画が一瞬表示されるのを防いでいます。次の映像も回答中に先読みします。映像を差し替える場合は、差し替え後のファイルもfaststart化し、CONDITIONSのsrc末尾の版番号（?v=）を上げてください。マウス軌跡の詳細（時刻・映像内時刻・正規化座標）は、回答とあわせて送信されます。映像ファイル（mp4）を差し替える場合は、上記のファイル名で配置してください。YouTube等のURLでプレビューしたい場合は、下欄に入力して「プレビューに反映」を押すと、このセッション内でのみ差し替わります（YouTubeプレビューではマウス軌跡は記録されません）。</p>
+        <p class="small">参加者には「映像1」〜「映像9」とだけ表示されます。CSVには、属性、各ロボットの映像が始まる前に写真を提示して、そのロボットについてのみ聞く認知・接触経験（どちらのロボットも、登場する前に写真を見せて、印象の質問の前にそのロボットについて2項目。lovot_familiarity／sota_familiarity／lovot_contact／sota_contact）、性格10項目（tipi01〜10、7件法）とBig Five得点（personality_extraversion／agreeableness／conscientiousness／neuroticism／openness、各1〜7の平均、逆転項目は反転済み）、ロボットなし映像の後に写真で提示したロボット（pre_robot_type：lovot／sota）についての事前の印象自由記述と期待3項目（pre_impression_free_text、pre_expect1〜3）が記録されます。後半に登場するロボットについても、最初に登場するロボットとまったく同じ質問（写真提示時の認知・接触経験2項目、印象の自由記述、期待3項目、Godspeed24項目）を行い、second_pre_robot_type、second_pre_impression_free_text、second_pre_expect1〜3 に記録されます。条件番号ごとには「説明のしやすさ」等の回答、共感の向き（condN_empathy_direction：professor／student／neutral、条件9は空欄）、どの程度共感していると感じたか（condN_empathy_degree：1〜5、条件9は空欄）とその理由の自由記述（condN_empathy_reason_free_text）、再生回数・一時停止・シーク・視聴秒数、マウス軌跡の要約（サンプル数・平均位置・左/中央/右の滞留割合）が記録され、Godspeedは、事前（各ロボットの登場前に写真を提示して実施。lovot_pre_gs01〜24／sota_pre_gs01〜24）と事後（すべての映像の視聴後に実施。lovot_post_gs01〜24／sota_post_gs01〜24）に分けてロボット別に記録され、最後に映像ごとの違いへの気づきの自由記述（final_difference_free_text）、ロボットが違っていても同じ動作をしていたと思うか（final_same_motion：same／different／unsure、必須）とその理由の自由記述（final_same_motion_reason_free_text）が記録されます（この2列は既存の列をずらさないよう末尾に置いています）。印象・期待・Godspeedの事前質問は、LOVOT・Sotaの両方について、同じ内容・同じ順序で、各ロボットの登場前に写真を提示して聞きます（Godspeedは自由記述の後に置き、自由記述が形容詞に引っ張られないようにしています）。事後Godspeedの後に、話しやすさについての事後質問は行いません（事後Godspeed画面では、各ロボットの写真をそのロボットの項目の上部に表示します）。事後Godspeedと最後の自由記述は、映像に先に登場したロボットから順に表示します（LOVOT先行の参加者はLOVOT→Sota、Sota先行の参加者はSota→LOVOT。順序はorder_groupから判別できます）。各画面には「前の画面に戻る」ボタンがあり、参加者は前の画面に戻って回答を修正できます（入力済みの回答・視聴記録・マウス軌跡は保持されます。完了画面からも、送信前であれば戻って修正できます。送信が完了した後は、前の画面に戻って回答を修正することはできません）。「面談の場面（リラックス効果を目的としてコミュニケーションロボットが導入されています）」の説明は、各ロボットの写真提示時（事前）に表示し、説明画面では表示しません。映像ファイルは再生開始に必要な情報をファイル先頭に配置し（faststart）、画面表示と同時に先読みします。再生前は黒いposter画像で黒画面にし、古い映像の静止画が一瞬表示されるのを防いでいます。次の映像も回答中に先読みします。映像を差し替える場合は、差し替え後のファイルもfaststart化し、CONDITIONSのsrc末尾の版番号（?v=）を上げてください。マウス軌跡の詳細（時刻・映像内時刻・正規化座標）は、回答とあわせて送信されます。映像ファイル（mp4）を差し替える場合は、上記のファイル名で配置してください。YouTube等のURLでプレビューしたい場合は、下欄に入力して「プレビューに反映」を押すと、このセッション内でのみ差し替わります（YouTubeプレビューではマウス軌跡は記録されません）。</p>
         <p class="small"><b>Googleスプレッドシートへの送信について：</b>コード内の定数 <b>SUBMIT_ENDPOINT_URL</b> にGoogle Apps ScriptのウェブアプリURL（…/exec）を設定済みです。完了画面に「回答を送信する」ボタンが表示され、押すと回答本体（CSVのヘッダー配列と行配列）・マウス軌跡CSV・参加コードがJSONでPOSTされます（text/plain送信）。受け取り側はスプレッドシートへ1行追加し、マウス軌跡CSVをDriveへ保存して {"ok":true} を返します。完了画面には「回答を送信する」ボタンのみを表示し、CSVダウンロードやOneDrive提出のボタン・案内は表示しません。送信完了後は前の画面に戻って回答を修正できません。公開ページの実行環境では外部へのfetchがブロックされる場合があるため、送信は「fetch→隠しiframeへのフォーム送信（text/plain、本文は同じJSON）」の順に自動で試行し、それでも確認できない場合は参加者に「別タブを開いて送信する」ボタンを表示します。方法の切り替えで同じ参加コードの行が重複した場合は、受信日時が新しい方を採用してください。</p>
         <div id="srcInputs"></div>
         <div class="btn-row">
@@ -452,10 +452,22 @@
         <textarea id="freeSota" rows="3" placeholder="任意：ここに入力"></textarea>
       </div>
       </div>
-      <div class="field" style="margin-bottom:4px">
-        <span class="field-label">他の映像と比べて、何が違っていたかわかりましたか。<span class="opt">任意</span></span>
-        <p class="rate-sec-desc">映像ごとに何か違いがあることに気づいた場合は、どのような違いだと思ったかをお書きください。気づかなかった場合は、その旨をお書きください。</p>
+      <div class="field">
+        <span class="field-label">映像ごとの違いがわかりましたか。<span class="opt">任意</span></span>
+        <p class="rate-sec-desc">違いに気づいた場合は、どのような違いだと思ったかをお書きください。気づかなかった場合は、その旨をお書きください。</p>
         <textarea id="freeDifference" rows="3" placeholder="任意：ここに入力"></textarea>
+      </div>
+      <div class="field" id="sameMotionArea">
+        <span class="field-label">登場するロボットが違っていても、同じ動作をしていたと思いますか。<span class="req">必須</span></span>
+        <div class="choice-list" style="margin:0">
+          <label class="choice-item"><input type="radio" name="sameMotion" value="same" /><span>同じ動作をしていたと思う</span></label>
+          <label class="choice-item"><input type="radio" name="sameMotion" value="different" /><span>同じ動作ではないと思う</span></label>
+          <label class="choice-item"><input type="radio" name="sameMotion" value="unsure" /><span>わからない</span></label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:4px">
+        <span class="field-label">そう思った理由があればお書きください。<span class="opt">任意</span></span>
+        <textarea id="freeSameMotionReason" rows="3" placeholder="任意：ここに入力"></textarea>
       </div>
 
       <p class="remain" id="gsRemainText"></p>
@@ -493,7 +505,7 @@
       </div>
       <p><b>データの撤回について</b>　回答を取り下げたい場合は、<b>回答日から14日以内</b>に、上記の参加コードを添えて研究室へご連絡ください。該当するデータを削除します（参加コードだけで確認できますので、氏名等は不要です）。</p>
       <p>連絡先：大島直樹（愛知産業大学）<br />
-      メール：<a href="mailto:ohshima@muse.ai">ohshima@muse.ai</a></p>
+      メール：<a href="mailto:ohshima@asu.ac.jp">ohshima@asu.ac.jp</a></p>
       <p class="small" id="doneMeta"></p>
     </div>
   </section>
@@ -605,7 +617,7 @@ var state = {
   tracking:{} /* condId -> 再生回数・マウス軌跡等の記録 */,
   gsPreAnswers:{ lovot:[], sota:[] }, /* Godspeed事前：各ロボットの登場前に写真を提示して実施 */
   gsPostAnswers:{ lovot:[], sota:[] }, /* Godspeed事後：すべての映像の視聴後に実施 */
-  finalFree:{ lovot:"", sota:"", difference:"" },
+  finalFree:{ lovot:"", sota:"", difference:"", sameMotion:"", sameMotionReason:"" },
   srcOverride:{}
 };
 var started = false, finished = false;
@@ -1300,16 +1312,21 @@ function updateGsState(){
   var a=collectGs("lovot_gs", false), b=collectGs("sota_gs", false);
   var ra=a.vals.filter(function(v){ return !v; }).length;
   var rb=b.vals.filter(function(v){ return !v; }).length;
-  $("gsRemainText").innerHTML = (ra+rb>0)
-    ? "あと <b>"+(ra+rb)+"</b> 項目です（LOVOT "+ra+" ／ Sota "+rb+"）。"
+  var sameMotion = radioVal("sameMotion");
+  if(sameMotion) $("sameMotionArea").classList.remove("missing");
+  var rSame = sameMotion ? 0 : 1;
+  $("gsRemainText").innerHTML = (ra+rb+rSame>0)
+    ? "あと <b>"+(ra+rb+rSame)+"</b> 項目です（LOVOT "+ra+" ／ Sota "+rb+(rSame ? " ／ 最後の質問 1" : "")+"）。"
     : "すべての項目に回答しました。";
-  $("btnGsNext").disabled = !(a.complete && b.complete);
+  $("btnGsNext").disabled = !(a.complete && b.complete && sameMotion);
 }
 function saveGsDraft(){
   var a=collectGs("lovot_gs", false), b=collectGs("sota_gs", false);
   state.gsPostAnswers = { lovot:a.vals, sota:b.vals };
   state.finalFree = { lovot:$("freeLovot").value.trim(), sota:$("freeSota").value.trim(),
-    difference:$("freeDifference").value.trim() };
+    difference:$("freeDifference").value.trim(),
+    sameMotion:radioVal("sameMotion") || "",
+    sameMotionReason:$("freeSameMotionReason").value.trim() };
 }
 function startGodspeed(restore){
   /* 事後Godspeedは、映像に先に登場したロボットから順に表示する
@@ -1327,8 +1344,10 @@ function startGodspeed(restore){
     $("freeLovot").value = state.finalFree.lovot || "";
     $("freeSota").value = state.finalFree.sota || "";
     $("freeDifference").value = state.finalFree.difference || "";
+    setRadio("sameMotion", state.finalFree.sameMotion);
+    $("freeSameMotionReason").value = state.finalFree.sameMotionReason || "";
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#gsLovotArea input, #gsSotaArea input'), function(el){
+  Array.prototype.forEach.call(document.querySelectorAll('#gsLovotArea input, #gsSotaArea input, input[name="sameMotion"]'), function(el){
     el.addEventListener("change", updateGsState);
   });
   $("gsErr").classList.add("hidden");
@@ -1338,16 +1357,20 @@ function startGodspeed(restore){
 }
 $("btnGsNext").addEventListener("click", function(){
   var a=collectGs("lovot_gs", true), b=collectGs("sota_gs", true);
-  if(!a.complete || !b.complete){
+  var sameMotion = radioVal("sameMotion");
+  if(!sameMotion) $("sameMotionArea").classList.add("missing");
+  if(!a.complete || !b.complete || !sameMotion){
     $("gsErr").classList.remove("hidden");
-    var fm = a.firstMissing || b.firstMissing;
+    var fm = a.firstMissing || b.firstMissing || $("sameMotionArea");
     if(fm) fm.scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
   $("gsErr").classList.add("hidden");
   state.gsPostAnswers = { lovot:a.vals, sota:b.vals };
   state.finalFree = { lovot:$("freeLovot").value.trim(), sota:$("freeSota").value.trim(),
-    difference:$("freeDifference").value.trim() };
+    difference:$("freeDifference").value.trim(),
+    sameMotion:sameMotion,
+    sameMotionReason:$("freeSameMotionReason").value.trim() };
   pushNav({screen:"screen-godspeed"});
   finish();
 });
@@ -1426,6 +1449,8 @@ function buildCsvData(){
   head.push("sota_final_free_text");
   head.push("final_difference_free_text");
   head.push("second_pre_robot_type","second_pre_impression_free_text","second_pre_expect1","second_pre_expect2","second_pre_expect3");
+  /* 最後の質問（追加分は既存の列をずらさないよう末尾に置く） */
+  head.push("final_same_motion","final_same_motion_reason_free_text");
   var pers = state.profile.personality || [];
   function persScore(a, bReverse){ /* a:通常項目, bReverse:逆転項目（いずれも1始まり） */
     var x=+pers[a-1], y=+pers[bReverse-1];
@@ -1471,6 +1496,7 @@ function buildCsvData(){
   row.push(state.preRobot2.robot ? state.preRobot2.robot.toLowerCase() : "",
     state.preRobot2.impression||"",
     (state.preRobot2.items||[])[0]||"", (state.preRobot2.items||[])[1]||"", (state.preRobot2.items||[])[2]||"");
+  row.push(state.finalFree.sameMotion||"", state.finalFree.sameMotionReason||"");
   return { head:head, row:row };
 }
 function buildMouseCsv(){

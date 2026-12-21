@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>面談映像におけるロボットの印象評価実験</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#1d2a2c; --ink2:#4c5d60;
+    --line:#d8e0dd; --accent:#17615c; --accent-ink:#ffffff; --accent-soft:#e2efec;
+    --highlight:#0b4fd1;
+    --warn:#9a5b13; --warn-bg:#fdf3e0; --danger:#b3352b; --ok:#1e7a46;
+    --radius:14px; --shadow:0 1px 3px rgba(20,40,38,.08),0 8px 24px rgba(20,40,38,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161a; --surface:#1a2226; --surface2:#232e33; --ink:#e9f0ef; --ink2:#a9bab8;
+      --line:#33424a; --accent:#4db8ab; --accent-ink:#0d2422; --accent-soft:#1d3532;
+      --highlight:#7aa5ff;
+      --warn:#e8b36a; --warn-bg:#3a2f1c; --danger:#f08a80; --ok:#7cc79b;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:16px;line-height:1.75;}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.4;margin:0}
+  /* progress */
+  .progress-head{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+  .progress-label{font-size:.85rem;color:var(--ink2);white-space:nowrap;font-weight:500}
+  .progress-track{flex:1;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .35s ease;width:0%}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 22px;margin-bottom:18px}
+  @media (max-width:560px){.card{padding:20px 15px}}
+  .kicker{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+  .title{font-size:1.55rem;font-weight:900}
+  @media (max-width:560px){.title{font-size:1.32rem}}
+  .subtitle{color:var(--ink2);margin-top:8px;font-size:.95rem}
+  .org{margin-top:14px;padding:12px 14px;background:var(--surface2);border-radius:10px;font-size:.9rem}
+  .org b{font-weight:700}
+  h2.sec{font-size:1.18rem;font-weight:700;margin-bottom:10px}
+  .card p{margin:0 0 12px}
+  .card ul{margin:0 0 6px;padding-left:1.25em}
+  .card li{margin-bottom:6px}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .keyline{color:var(--highlight);font-weight:700}
+  .note-box{background:var(--warn-bg);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:12px}
+  /* consent */
+  .consent-list{display:grid;gap:10px;margin:16px 0}
+  .consent-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);
+    border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;min-height:52px}
+  .consent-item input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:var(--accent)}
+  .consent-item span{font-size:.95rem;line-height:1.6}
+  /* video version choice */
+  .choice-list{display:grid;gap:10px;margin:16px 0 4px}
+  .choice-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);
+    border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;min-height:52px}
+  .choice-item input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:var(--accent)}
+  .choice-item span{font-size:.95rem;line-height:1.6}
+  .choice-item .choice-sub{display:block;font-size:.85rem;color:var(--ink2);margin-top:2px}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+    border-radius:10px;font-family:inherit;font-weight:700;text-decoration:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);font-size:1.05rem;padding:15px 26px;min-height:54px;width:100%}
+  .btn-primary:disabled{background:var(--surface2);color:var(--ink2);cursor:not-allowed}
+  .btn-sub{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);font-size:.95rem;padding:11px 20px;min-height:48px}
+  .btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);font-size:.9rem;padding:10px 16px;min-height:44px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn-row .btn-primary{flex:1}
+  /* participant code */
+  .code-box{text-align:center;background:var(--accent-soft);border:2px dashed var(--accent);
+    border-radius:var(--radius);padding:22px 14px;margin:16px 0}
+  .code-label{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  .code-value{font-family:"Zen Kaku Gothic New",sans-serif;font-size:2.3rem;font-weight:900;letter-spacing:.14em;margin:4px 0 8px}
+  @media (max-width:560px){.code-value{font-size:1.8rem}}
+  /* form fields */
+  .field{margin-bottom:20px}
+  .field.missing{background:var(--warn-bg);border-radius:8px;padding:10px}
+  .field-label{font-weight:700;margin-bottom:8px;display:block}
+  .req{color:var(--danger);font-size:.8rem;font-weight:700;margin-left:6px}
+  .opt{color:var(--ink2);font-size:.8rem;margin-left:6px}
+  input[type="number"],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;padding:12px}
+  input[type="number"]{max-width:180px}
+  textarea{line-height:1.6;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .chip span{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:99px;
+    border:1.5px solid var(--line);background:var(--surface);font-size:.95rem}
+  .chip input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+  /* video */
+  .trial-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .trial-title{font-size:1.35rem;font-weight:900;font-family:"Zen Kaku Gothic New",sans-serif}
+  .trial-count{color:var(--ink2);font-size:.9rem;white-space:nowrap}
+  .dots{display:flex;gap:6px;margin:10px 0 16px}
+  .dot{width:26px;height:6px;border-radius:99px;background:var(--surface2)}
+  .dot.done{background:var(--accent)}
+  .dot.now{background:var(--accent);opacity:.45}
+  .video-frame{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+  .video-frame video{width:100%;height:100%;display:block;background:#000}
+  .video-frame iframe{width:100%;height:100%;border:0;display:block}
+  .placeholder{aspect-ratio:16/9;background:var(--surface2);border:1.5px dashed var(--line);border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
+  .placeholder .ph-title{font-weight:900;font-size:1.15rem;font-family:"Zen Kaku Gothic New",sans-serif}
+  .watch-status{margin-top:10px;font-size:.9rem;font-weight:700;color:var(--warn)}
+  .watch-status.ok{color:var(--ok)}
+  /* rating */
+  .rate-sec-title{font-size:1.08rem;font-weight:700;font-family:"Zen Kaku Gothic New",sans-serif;margin:26px 0 4px}
+  .rate-sec-desc{font-size:.9rem;color:var(--ink2);margin-bottom:10px}
+  .gs-group{border-top:1px solid var(--line)}
+  .gs-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;
+    padding:10px 2px;border-bottom:1px solid var(--line)}
+  .gs-row.missing{background:var(--warn-bg);border-radius:8px}
+  .gs-adj{font-size:.86rem;line-height:1.45}
+  .gs-adj.left{text-align:right;padding-right:2px}
+  .gs-adj.right{text-align:left;padding-left:2px}
+  .gs-opts{display:flex;gap:2px}
+  .gs-opt{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  @media (max-width:560px){.gs-opt{width:38px;height:42px}.gs-adj{font-size:.78rem}}
+  .gs-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .gs-opt i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink2);background:var(--surface)}
+  .gs-opt input:checked + i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+  .gs-opt input:focus-visible + i{outline:2px solid var(--accent);outline-offset:1px}
+  .gs-num{font-size:.72rem;color:var(--ink2);text-align:center}
+  .likert{border-bottom:1px solid var(--line);padding:14px 2px}
+  .likert.missing{background:var(--warn-bg);border-radius:8px}
+  .likert-q{font-weight:500;margin-bottom:10px}
+  .likert-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .likert-opt{position:relative}
+  .likert-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .likert-opt span{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;
+    border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:700;font-size:1rem;padding:6px 2px}
+  .likert-opt small{font-size:.62rem;font-weight:400;color:var(--ink2);text-align:center;line-height:1.3}
+  .likert-opt input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .likert-opt input:checked + span small{color:var(--accent-ink)}
+  .likert-opt input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+  .likert-opts.seven{grid-template-columns:repeat(7,1fr)}
+  .likert-opts.seven .likert-opt span{font-size:.95rem}
+  .likert-opts.seven .likert-opt small{font-size:.56rem}
+  .robot-photo{display:block;width:min(480px,100%);height:auto;border-radius:12px;margin:14px auto;border:1px solid var(--line)}
+  .gs-photo{display:block;width:min(340px,100%);height:auto;border-radius:12px;margin:10px auto 4px;border:1px solid var(--line)}
+  .remain{font-size:.9rem;color:var(--ink2);margin-top:14px;text-align:center}
+  .remain b{color:var(--danger)}
+  /* done */
+  .done-mark{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .center{text-align:center}
+  table.map{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+  table.map th,table.map td{border:1px solid var(--line);padding:8px 10px;text-align:left;overflow-wrap:anywhere}
+  table.map th{background:var(--surface2);font-weight:700}
+  details.researcher{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  details.researcher summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:48px}
+  details.researcher .inner{padding:0 18px 20px}
+  .src-row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+  @media (max-width:560px){.src-row{grid-template-columns:1fr}}
+  .src-row input{width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:10px;font-size:.9rem;font-family:inherit}
+  .hidden{display:none !important}
+  .err{color:var(--danger);font-size:.9rem;font-weight:700;margin-top:10px}
+  footer{color:var(--ink2);font-size:.8rem;text-align:center;margin-top:8px}
+  .dl-stack{display:grid;gap:10px;max-width:460px;margin:0 auto}
+  .dl-stack .btn{width:100%}
+  .submit-status{max-width:460px;margin:12px auto 0;font-size:.92rem;line-height:1.65}
+  .submit-status.ok{color:var(--ok);font-weight:700}
+  .submit-status.ng{color:var(--danger);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="progress-head" id="progressHead">
+    <span class="progress-label" id="progressLabel">説明と同意</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- ============ SCREEN 1: intro / consent ============ -->
+  <section id="screen-intro">
+    <div class="card">
+      <p class="kicker">オンライン実験へのご協力のお願い</p>
+      <h1 class="title">面談映像における<br />ロボットの印象評価実験</h1>
+      <p class="subtitle">学生が教授に事情を説明する面談場面の映像を見て、そばにいるコミュニケーションロボット（LOVOT／Sota）の印象などを評価していただく実験です。</p>
+      <div class="org">
+        <b>研究者：</b>髙橋優駿（愛知産業大学）、大島直樹（愛知産業大学）、高田恵美（GROOVE X）、石川恵（GROOVE X）
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">実験の説明</h2>
+      <div class="note-box" id="pcNote" style="margin:0 0 14px"><b>パソコンでのご回答をお願いします。</b>スマートフォンは画面が小さく、映像や質問が見づらいため、スマートフォンではなくパソコンでこのページを開いてご回答ください。</div>
+      <div class="note-box" style="margin:0 0 14px"><b>音声を必ず聞きながらご覧ください。</b>映像には面談の会話などの音声が含まれており、音声も含めて評価していただく実験です。音量を上げ（イヤホン・ヘッドホンの使用をおすすめします）、ミュート（消音）にしないで、<b>音声を聞きながら</b>映像をご覧ください。音声が聞こえない場合は、再生前にパソコンの音量設定をご確認ください。</div>
+      <p><b>目的</b>　面談のような場面にロボットがそばにいることで、ロボットの印象や「事情を説明しやすさ」がどのように変わるのかを調べます。</p>
+      <p><b>手順と所要時間</b>　まず、あなたについてお答えいただきます。次に、学生が教授に事情を説明する面談場面の短い映像を9本、1本ずつご覧いただきます。まずロボットのいない面談映像を1本ご覧いただき、その後、次に登場するロボットの写真を見て、そのロボットについての印象をお答えください。続いて、LOVOTが登場する映像4本とSotaが登場する映像4本を、どちらか一方を先に（順序は参加者ごとに割り当てられます）、各4本の中ではランダムな順序でご覧いただきます。後半のロボットに切り替わる前にも、そのロボットの写真を見て、そのロボットについての印象をお答えください。各映像の直後に、その映像についての評価にお答えください。すべての映像を見終わった後、LOVOTとSotaそれぞれについて、ロボットの印象評価と自由記述にお答えいただきます。全体で<b>30分程度</b>です。<span id="procedurePcNote">スマートフォンは画面が小さいため、<b>パソコンでご覧いただき、パソコンからご回答ください</b>。</span></p>
+      <p><b>対象</b>　18歳以上の学生の方。</p>
+      <h2 class="sec" style="margin-top:18px">参加にあたって</h2>
+      <ul>
+        <li><b>匿名で扱われます。</b>氏名や連絡先など、個人を特定できる情報は収集しません。回答は参加コードのみで管理されます。</li>
+        <li><b>視聴の様子も記録されます。</b>映像を何回再生したか（再生・一時停止・巻き戻し等の回数）と、映像の上でのマウスの動き（ポインタの位置）が、回答とあわせて記録されます。これらも匿名で扱われ、個人が特定されることはありません。</li>
+        <li><b>参加は自由です。</b>途中でやめたくなった場合は、そのまま画面（ブラウザ）を閉じてください。回答が送信されることはなく、不利益を受けることもありません。</li>
+        <li><b>データの撤回ができます。</b>回答を完了した後でも、<b>14日以内</b>であれば、参加コードを添えて研究室へご連絡いただくことで、あなたのデータを削除できます。参加コードは次の画面で発行されますので、必ず控えてください。</li>
+        <li><b>謝礼について</b>　実験にご協力いただき、最後まで回答を完了された方には、謝礼として<b>600円</b>をお支払いします。途中で終了された場合は、謝礼のお支払いはありません。</li>
+        <li><b>データの使途</b>　回答は、個人が特定されない形に統計処理し、ロボットの非言語動作（視線・うなずき）が人に与える印象を明らかにするための基礎資料として使用します。</li>
+      </ul>
+      <div class="note-box" id="submitNoteIntro">回答は最後に「回答を送信する」ボタンを押して送信していただきます。途中で画面を閉じると回答は失われますので、最後まで続けてご回答ください。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">同意の確認</h2>
+      <p class="small">すべての項目にチェックを入れると、実験を開始できます。</p>
+      <div class="consent-list">
+        <label class="consent-item"><input type="checkbox" class="consent-check" /><span>上記の説明を読み、研究の目的と方法を理解しました。</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-check" /><span>私は18歳以上の学生です。</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-check" /><span>参加は自由意志によるものであり、途中で中止しても不利益を受けないことを理解しました。</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-check" /><span>回答は匿名で扱われること、完了後14日以内であれば参加コードによりデータの撤回（削除）ができることを理解しました。</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-check" /><span>映像の再生回数や、映像上でのマウスの動きが記録されることを理解しました。</span></label>
+      </div>
+      <button class="btn btn-primary" id="btnConsent" disabled>同意して実験を開始する</button>
+    </div>
+
+    <details class="researcher hidden" id="researcherPanel">
+      <summary>研究者向け：映像の設定・条件対応表・回答CSVの統合</summary>
+      <div class="inner">
+        <h3 style="margin:14px 0 6px;font-size:1rem">条件対応表（参加者には表示されません）</h3>
+        <table class="map">
+          <tr><th>条件</th><th>ロボット</th><th>視線（アイコンタクト）</th><th>うなずき</th><th>映像ファイル（字幕入り・ぼかし加工なし）</th></tr>
+          <tr><td>条件1</td><td>LOVOT</td><td>なし</td><td>なし</td><td>assets/video-1.mp4</td></tr>
+          <tr><td>条件2</td><td>LOVOT</td><td>あり</td><td>なし</td><td>assets/video-2.mp4</td></tr>
+          <tr><td>条件3</td><td>LOVOT</td><td>なし</td><td>あり</td><td>assets/video-3.mp4</td></tr>
+          <tr><td>条件4</td><td>LOVOT</td><td>あり</td><td>あり</td><td>assets/video-4.mp4</td></tr>
+          <tr><td>条件5</td><td>Sota</td><td>なし</td><td>なし</td><td>assets/video-5.mp4</td></tr>
+          <tr><td>条件6</td><td>Sota</td><td>あり</td><td>なし</td><td>assets/video-6.mp4</td></tr>
+          <tr><td>条件7</td><td>Sota</td><td>なし</td><td>あり</td><td>assets/video-7.mp4</td></tr>
+          <tr><td>条件8</td><td>Sota</td><td>あり</td><td>あり</td><td>assets/video-8.mp4</td></tr>
+          <tr><td>条件9</td><td>なし（ロボットなし）</td><td>―</td><td>―</td><td>assets/video-9.mp4</td></tr>
+        </table>
+        <p class="small">提示順は、条件9（ロボットなし）を必ず最初に提示し、その後 LOVOT条件1〜4 と Sota条件5〜8 のどちらを先に提示するかを参加者ごとにランダムに割り当て（カウンタバランス）、各ロボットの4映像内では順序をランダム化します。割当てはCSVの <b>order_group</b> 列に lovot_first／sota_first として記録されます。映像は字幕入りの通常映像のみを使用します（ぼかし加工版は使用しません）。</p>
+        <p class="small">参加者には「映像1」〜「映像9」とだけ表示されます。CSVには、属性、各ロボットの映像が始まる前に写真を提示して、そのロボットについてのみ聞く認知・接触経験（どちらのロボットも、登場する前に写真を見せて、印象の質問の前にそのロボットについて2項目。lovot_familiarity／sota_familiarity／lovot_contact／sota_contact）、性格10項目（tipi01〜10、7件法）とBig Five得点（personality_extraversion／agreeableness／conscientiousness／neuroticism／openness、各1〜7の平均、逆転項目は反転済み）、ロボットなし映像の後に写真で提示したロボット（pre_robot_type：lovot／sota）についての事前の印象自由記述と期待3項目（pre_impression_free_text、pre_expect1〜3）が記録されます。後半に登場するロボットについても、最初に登場するロボットとまったく同じ質問（写真提示時の認知・接触経験2項目、印象の自由記述、期待3項目、Godspeed24項目）を行い、second_pre_robot_type、second_pre_impression_free_text、second_pre_expect1〜3 に記録されます。条件番号ごとには「説明のしやすさ」等の回答、共感の向き（condN_empathy_direction：professor／student／neutral、条件9は空欄）、どの程度共感していると感じたか（condN_empathy_degree：1〜5、条件9は空欄）とその理由の自由記述（condN_empathy_reason_free_text）、再生回数・一時停止・シーク・視聴秒数、マウス軌跡の要約（サンプル数・平均位置・左/中央/右の滞留割合）が記録され、Godspeedは、事前（各ロボットの登場前に写真を提示して実施。lovot_pre_gs01〜24／sota_pre_gs01〜24）と事後（すべての映像の視聴後に実施。lovot_post_gs01〜24／sota_post_gs01〜24）に分けてロボット別に記録され、最後に映像間の違いへの気づきの自由記述（final_difference_free_text）が記録されます。印象・期待・Godspeedの事前質問は、LOVOT・Sotaの両方について、同じ内容・同じ順序で、各ロボットの登場前に写真を提示して聞きます（Godspeedは自由記述の後に置き、自由記述が形容詞に引っ張られないようにしています）。事後Godspeedの後に、話しやすさについての事後質問は行いません（事後Godspeed画面では、各ロボットの写真をそのロボットの項目の上部に表示します）。事後Godspeedと最後の自由記述は、映像に先に登場したロボットから順に表示します（LOVOT先行の参加者はLOVOT→Sota、Sota先行の参加者はSota→LOVOT。順序はorder_groupから判別できます）。各画面には「前の画面に戻る」ボタンがあり、参加者は前の画面に戻って回答を修正できます（入力済みの回答・視聴記録・マウス軌跡は保持されます。完了画面からも、送信前であれば戻って修正できます。送信が完了した後は、前の画面に戻って回答を修正することはできません）。「面談の場面（リラックス効果を目的としてコミュニケーションロボットが導入されています）」の説明は、各ロボットの写真提示時（事前）に表示し、説明画面では表示しません。映像ファイルは再生開始に必要な情報をファイル先頭に配置し（faststart）、画面表示と同時に先読みします。再生前は黒いposter画像で黒画面にし、古い映像の静止画が一瞬表示されるのを防いでいます。次の映像も回答中に先読みします。映像を差し替える場合は、差し替え後のファイルもfaststart化し、CONDITIONSのsrc末尾の版番号（?v=）を上げてください。マウス軌跡の詳細（時刻・映像内時刻・正規化座標）は、回答とあわせて送信されます。映像ファイル（mp4）を差し替える場合は、上記のファイル名で配置してください。YouTube等のURLでプレビューしたい場合は、下欄に入力して「プレビューに反映」を押すと、このセッション内でのみ差し替わります（YouTubeプレビューではマウス軌跡は記録されません）。</p>
+        <p class="small"><b>Googleスプレッドシートへの送信について：</b>コード内の定数 <b>SUBMIT_ENDPOINT_URL</b> にGoogle Apps ScriptのウェブアプリURL（…/exec）を設定済みです。完了画面に「回答を送信する」ボタンが表示され、押すと回答本体（CSVのヘッダー配列と行配列）・マウス軌跡CSV・参加コードがJSONでPOSTされます（text/plain送信）。受け取り側はスプレッドシートへ1行追加し、マウス軌跡CSVをDriveへ保存して {"ok":true} を返します。完了画面には「回答を送信する」ボタンのみを表示し、CSVダウンロードやOneDrive提出のボタン・案内は表示しません。送信完了後は前の画面に戻って回答を修正できません。公開ページの実行環境では外部へのfetchがブロックされる場合があるため、送信は「fetch→隠しiframeへのフォーム送信（text/plain、本文は同じJSON）」の順に自動で試行し、それでも確認できない場合は参加者に「別タブを開いて送信する」ボタンを表示します。方法の切り替えで同じ参加コードの行が重複した場合は、受信日時が新しい方を採用してください。</p>
+        <div id="srcInputs"></div>
+        <div class="btn-row">
+          <button class="btn btn-sub" id="btnApplySrc" type="button">プレビューに反映</button>
+          <button class="btn btn-ghost" id="btnResetSrc" type="button">標準に戻す</button>
+        </div>
+        <h3 style="margin:22px 0 6px;font-size:1rem">回答CSVの統合（回収した複数人分を1ファイルに）</h3>
+        <p class="small">参加者から回収したCSVファイルを複数選択すると、行を縦に結合した統合CSVをダウンロードできます。処理はこの端末内でのみ行われます。</p>
+        <input type="file" id="mergeFiles" accept=".csv" multiple style="margin:8px 0" />
+        <div class="btn-row">
+          <button class="btn btn-sub" id="btnMerge" type="button">統合CSVをダウンロード</button>
+        </div>
+        <p class="small" id="mergeStatus"></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ SCREEN 2: code + demographics ============ -->
+  <section id="screen-profile" class="hidden">
+    <div class="card">
+      <h2 class="sec">あなたの参加コード</h2>
+      <p>同意ありがとうございます。まず、あなたの<b>参加コード</b>を発行します。</p>
+      <div class="code-box">
+        <div class="code-label">参加コード</div>
+        <div class="code-value" id="codeValue">------</div>
+        <button class="btn btn-sub" id="btnCopyCode" type="button">コードをコピー</button>
+        <p class="small" id="copyMsg" style="margin-top:8px"></p>
+      </div>
+      <div class="note-box"><b>このコードを必ず控えてください</b>（メモやスクリーンショットで保存してください）。回答完了後14日以内にデータの撤回を希望する場合は、このコードが必要になります。コードから個人が特定されることはありません。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">あなたについて</h2>
+      <div class="field">
+        <span class="field-label">年齢<span class="req">必須</span></span>
+        <input type="number" id="ageInput" min="18" max="99" inputmode="numeric" /> 歳
+      </div>
+      <div class="field">
+        <span class="field-label">性別<span class="req">必須</span></span>
+        <div class="chips" id="genderChips">
+          <label class="chip"><input type="radio" name="gender" value="男性" /><span>男性</span></label>
+          <label class="chip"><input type="radio" name="gender" value="女性" /><span>女性</span></label>
+          <label class="chip"><input type="radio" name="gender" value="その他" /><span>その他</span></label>
+          <label class="chip"><input type="radio" name="gender" value="回答しない" /><span>回答しない</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">所属<span class="req">必須</span></span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="category" value="学部生" /><span>学部生</span></label>
+          <label class="chip"><input type="radio" name="category" value="大学院生" /><span>大学院生</span></label>
+          <label class="chip"><input type="radio" name="category" value="その他" /><span>その他</span></label>
+        </div>
+      </div>
+      <h3 class="rate-sec-title">日頃のあなたについて</h3>
+      <p class="rate-sec-desc">日頃、あなたはどんな性格ですか。普段の自分にどれくらい当てはまるかを選んでください（すべて必須）。1が「全く違うと思う」、7が「強くそう思う」です。</p>
+      <div id="personalityArea"></div>
+      <p class="err hidden" id="profileErr">未回答の項目があります。すべての項目にお答えください（年齢は18歳以上でご入力ください）。</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnBackProfile" type="button">前の画面に戻る</button>
+        <button class="btn btn-primary" id="btnProfileNext">映像の視聴をはじめる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3: trial ============ -->
+  <section id="screen-trial" class="hidden">
+    <div class="card">
+      <div class="trial-head">
+        <span class="trial-title" id="trialTitle">映像1</span>
+        <span class="trial-count" id="trialCount">1本目 / 9本</span>
+      </div>
+      <div class="dots" id="trialDots"></div>
+      <p class="small" id="trialInstruction" style="margin-bottom:12px"><b>音声を必ず聞きながら</b>、中央のロボットの動きに注目して映像をご覧ください。ミュート（消音）にしないでください。【動作確認用の一時設定】映像を最後まで視聴しなくても、下の評価に回答すれば次へ進めます。</p>
+      <div id="videoArea"></div>
+      <p class="watch-status ok" id="watchStatus">【動作確認用の一時設定】映像を最後まで視聴しなくても進めます</p>
+
+      <h3 class="rate-sec-title">説明のしやすさについて</h3>
+      <p class="rate-sec-desc">あなたがこの面談の学生の立場だったとして、お答えください（すべて必須）。</p>
+      <div id="easeArea"></div>
+
+      <div id="empathyBlock">
+      <h3 class="rate-sec-title">共感について</h3>
+      <p class="rate-sec-desc">映像を見て感じた印象をお答えください。選択式の質問はすべて必須です。</p>
+      <div class="likert" id="empathyDirArea" style="border-bottom:none">
+        <div class="likert-q">ロボットは、どちらの側に共感していると感じましたか。</div>
+        <div class="choice-list" style="margin:0">
+          <label class="choice-item"><input type="radio" name="empathyDir" value="professor" /><span>教授に共感しているように感じた</span></label>
+          <label class="choice-item"><input type="radio" name="empathyDir" value="student" /><span>学生に共感しているように感じた</span></label>
+          <label class="choice-item"><input type="radio" name="empathyDir" value="neutral" /><span>どちらでもない</span></label>
+        </div>
+      </div>
+      <div id="empathyDegreeArea"></div>
+      <div class="field" style="margin-top:14px">
+        <span class="field-label">ロボットのどのような動作からそう思いましたか。<span class="opt">任意</span></span>
+        <textarea id="empathyReason" rows="3" placeholder="任意：ここに入力"></textarea>
+      </div>
+      </div>
+
+      <h3 class="rate-sec-title">面談の雰囲気について</h3>
+      <p class="rate-sec-desc">映像全体を見て感じた面談の雰囲気をお答えください（すべて必須）。</p>
+      <div id="obsArea"></div>
+
+      <h3 class="rate-sec-title">自由記述</h3>
+      <p class="rate-sec-desc" id="freeTextDesc">この映像やロボットについて、気づいたこと・感じたことがあればご自由にお書きください（任意）。</p>
+      <textarea id="freeText" rows="3" placeholder="任意：ここに入力"></textarea>
+
+      <p class="remain" id="remainText"></p>
+      <p class="err hidden" id="trialErr">未回答の項目があります。色のついた項目にお答えください。</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnBackTrial" type="button">前の画面に戻る</button>
+        <button class="btn btn-primary" id="btnTrialNext" disabled>評価を確定して次へ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: robot photo / impression & expectation (pre) ============ -->
+  <section id="screen-expect" class="hidden">
+    <div class="card">
+      <h2 class="sec" style="font-size:1.3rem" id="expectTitle">次に登場するロボットについて</h2>
+      <p id="expectIntro">この後、面談にこのロボットが登場します。</p>
+      <div class="note-box" id="sceneNote" style="margin:0 0 6px"><b>面談の場面</b>　<span class="keyline">この面談室には、リラックス効果を目的としてコミュニケーションロボットが導入されています。</span></div>
+      <img class="robot-photo" id="expectPhoto" src="images/lovot.jpg" alt="次に面談に登場するロボットの写真" />
+      <div id="familiarityBlock">
+        <h3 class="rate-sec-title" style="margin-top:6px" id="familiarityTitle">このロボットについて</h3>
+        <p class="rate-sec-desc" id="familiarityDesc">まず、写真のロボットについてお答えください（すべて必須）。</p>
+        <div class="field" id="famLovot">
+          <span class="field-label">LOVOTを知っていますか<span class="req">必須</span></span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="lovot" value="よく知っている" /><span>よく知っている</span></label>
+            <label class="chip"><input type="radio" name="lovot" value="見たことがある" /><span>見たことがある</span></label>
+            <label class="chip"><input type="radio" name="lovot" value="知らない" /><span>知らない</span></label>
+          </div>
+        </div>
+        <div class="field" id="famSota">
+          <span class="field-label">Sotaを知っていますか<span class="req">必須</span></span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="sota" value="よく知っている" /><span>よく知っている</span></label>
+            <label class="chip"><input type="radio" name="sota" value="見たことがある" /><span>見たことがある</span></label>
+            <label class="chip"><input type="radio" name="sota" value="知らない" /><span>知らない</span></label>
+          </div>
+        </div>
+        <div class="field" id="famLovotContact">
+          <span class="field-label">LOVOTに実際に触れたことがありますか<span class="req">必須</span></span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="lovotContact" value="触れたことがある" /><span>触れたことがある</span></label>
+            <label class="chip"><input type="radio" name="lovotContact" value="触れたことはない" /><span>触れたことはない</span></label>
+          </div>
+        </div>
+        <div class="field" id="famSotaContact">
+          <span class="field-label">Sotaに実際に触れたことがありますか<span class="req">必須</span></span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="sotaContact" value="触れたことがある" /><span>触れたことがある</span></label>
+            <label class="chip"><input type="radio" name="sotaContact" value="触れたことはない" /><span>触れたことはない</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">このロボットについて、どんな印象を持ちましたか。<span class="opt">任意</span></span>
+        <textarea id="expectImpression" rows="3" placeholder="自由にお書きください"></textarea>
+      </div>
+      <h3 class="rate-sec-title">このロボットが登場すると</h3>
+      <p class="rate-sec-desc">あなたがこの面談の学生の立場だったとして、お答えください（すべて必須）。</p>
+      <div id="expectArea"></div>
+      <h3 class="rate-sec-title" id="expectGsTitle">このロボットの印象について</h3>
+      <p class="rate-sec-desc">写真を見て感じた印象について、左右の言葉のうち、あなたの印象に近い位置を選んでください（すべて必須）。真ん中は「どちらともいえない」です。</p>
+      <div id="expectGsArea"></div>
+      <p class="remain" id="expectRemainText"></p>
+      <p class="err hidden" id="expectErr">未回答の項目があります。色のついた項目にお答えください。</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnBackExpect" type="button">前の画面に戻る</button>
+        <button class="btn btn-primary" id="btnExpectNext" disabled>次へ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4: godspeed (per robot) ============ -->
+  <section id="screen-godspeed" class="hidden">
+    <div class="card">
+      <h2 class="sec" style="font-size:1.3rem">ロボットの印象について</h2>
+      <p>すべての映像の視聴が終わりました。最後に、映像に登場したロボット全体について、先に登場したロボットから順に、それぞれの印象をお答えください。登場前に写真を見てお答えいただいた質問と同じ内容ですので、今の印象でお答えください。左右の言葉のうち、あなたの印象に近い位置を選んでください（すべて必須）。真ん中は「どちらともいえない」です。</p>
+
+      <div id="gsBlocks">
+      <div id="gsBlockLovot">
+      <h3 class="rate-sec-title">LOVOTについて</h3>
+      <img class="gs-photo" src="images/lovot.jpg" alt="LOVOTの写真" />
+      <div id="gsLovotArea"></div>
+      </div>
+      <div id="gsBlockSota">
+      <h3 class="rate-sec-title">Sotaについて</h3>
+      <img class="gs-photo" src="images/sota.jpg" alt="Sotaの写真" />
+      <div id="gsSotaArea"></div>
+      </div>
+      </div>
+
+      <h3 class="rate-sec-title">自由記述（最後に）</h3>
+      <p class="rate-sec-desc">ロボットが教授や学生に共感していると感じた場合、どのような動作からそう思いましたか。気づいたことをご自由にお書きください（任意）。</p>
+      <div id="freeFields">
+      <div class="field" id="freeFieldLovot">
+        <span class="field-label">LOVOTについて<span class="opt">任意</span></span>
+        <textarea id="freeLovot" rows="3" placeholder="任意：ここに入力"></textarea>
+      </div>
+      <div class="field" id="freeFieldSota">
+        <span class="field-label">Sotaについて<span class="opt">任意</span></span>
+        <textarea id="freeSota" rows="3" placeholder="任意：ここに入力"></textarea>
+      </div>
+      </div>
+      <div class="field" style="margin-bottom:4px">
+        <span class="field-label">他の映像と比べて、何が違っていたかわかりましたか。<span class="opt">任意</span></span>
+        <p class="rate-sec-desc">映像ごとに何か違いがあることに気づいた場合は、どのような違いだと思ったかをお書きください。気づかなかった場合は、その旨をお書きください。</p>
+        <textarea id="freeDifference" rows="3" placeholder="任意：ここに入力"></textarea>
+      </div>
+
+      <p class="remain" id="gsRemainText"></p>
+      <p class="err hidden" id="gsErr">未回答の項目があります。色のついた項目にお答えください。</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnBackGs" type="button">前の画面に戻る</button>
+        <button class="btn btn-primary" id="btnGsNext" disabled>回答を確定して完了する</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5: done ============ -->
+  <section id="screen-done" class="hidden">
+    <div class="card center">
+      <div class="done-mark">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="sec" style="font-size:1.3rem">ご協力ありがとうございました</h2>
+      <p id="doneLead">すべての映像の評価が終わりました。<br />最後に、<b>「回答を送信する」ボタン</b>を押してください。これが回答の提出になります。</p>
+      <div class="dl-stack">
+        <button class="btn btn-primary hidden" id="btnSubmitAnswers" type="button">回答を送信する</button>
+        <button class="btn btn-sub hidden" id="btnSubmitAltTab" type="button" style="min-height:54px">別タブを開いて送信する</button>
+      </div>
+      <p class="submit-status hidden" id="submitStatus" aria-live="polite"></p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-ghost" id="btnBackDone" type="button">前の画面に戻って回答を修正する</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">参加コード</h2>
+      <div class="code-box">
+        <div class="code-label">参加コード</div>
+        <div class="code-value" id="codeValueDone">------</div>
+      </div>
+      <p><b>データの撤回について</b>　回答を取り下げたい場合は、<b>回答日から14日以内</b>に、上記の参加コードを添えて研究室へご連絡ください。該当するデータを削除します（参加コードだけで確認できますので、氏名等は不要です）。</p>
+      <p>連絡先：大島直樹（愛知産業大学）<br />
+      メール：<a href="mailto:ohshima@muse.ai">ohshima@muse.ai</a></p>
+      <p class="small" id="doneMeta"></p>
+    </div>
+  </section>
+
+  <footer>面談映像におけるロボットの印象評価実験｜愛知産業大学・GROOVE X</footer>
+</div>
+
+<!-- 回答送信の予備手段：fetchが使えない環境向けに、隠しiframeへフォーム送信する -->
+<iframe id="submitFrame" name="submitFrame" title="送信" style="display:none" aria-hidden="true"></iframe>
+<form id="submitForm" method="POST" enctype="text/plain" target="submitFrame" style="display:none" aria-hidden="true">
+  <input type="hidden" id="submitFormInput" />
+</form>
+
+<script>
+"use strict";
+/* ================= data ================= */
+var CONDITIONS = [
+  { id:1, robot:"LOVOT", gaze:false, nod:false, src:"videos/video-1.mp4" },
+  { id:2, robot:"LOVOT", gaze:true,  nod:false, src:"videos/video-2.mp4" },
+  { id:3, robot:"LOVOT", gaze:false, nod:true,  src:"videos/video-3.mp4" },
+  { id:4, robot:"LOVOT", gaze:true,  nod:true,  src:"videos/video-4.mp4" },
+  { id:5, robot:"Sota",  gaze:false, nod:false, src:"videos/video-5.mp4" },
+  { id:6, robot:"Sota",  gaze:true,  nod:false, src:"videos/video-6.mp4" },
+  { id:7, robot:"Sota",  gaze:false, nod:true,  src:"videos/video-7.mp4" },
+  { id:8, robot:"Sota",  gaze:true,  nod:true,  src:"videos/video-8.mp4" },
+  { id:9, robot:"なし",  gaze:false, nod:false, src:"videos/video-9.mp4" }
+];
+var GODSPEED = [
+  /* 擬人性 Anthropomorphism */
+  {f:"擬人性", l:"偽物のような", r:"自然な"},
+  {f:"擬人性", l:"機械のような", r:"人間のような"},
+  {f:"擬人性", l:"意識を持っていない", r:"意識を持っている"},
+  {f:"擬人性", l:"人工的な", r:"生物のような"},
+  {f:"擬人性", l:"硬い動き", r:"滑らかな動き"},
+  /* 生命性 Animacy */
+  {f:"生命性", l:"死んでいる", r:"生きている"},
+  {f:"生命性", l:"活気のない", r:"活気のある"},
+  {f:"生命性", l:"機械的な", r:"有機的な"},
+  {f:"生命性", l:"人工的な", r:"生物のような"},
+  {f:"生命性", l:"無気力な", r:"対話的な"},
+  {f:"生命性", l:"無関心な", r:"反応のよい"},
+  /* 好感度 Likeability */
+  {f:"好感度", l:"嫌い", r:"好き"},
+  {f:"好感度", l:"親しみにくい", r:"親しみやすい"},
+  {f:"好感度", l:"不親切な", r:"親切な"},
+  {f:"好感度", l:"不快な", r:"快い"},
+  {f:"好感度", l:"ひどい", r:"よい"},
+  /* 知性感 Perceived Intelligence */
+  {f:"知性感", l:"無能な", r:"有能な"},
+  {f:"知性感", l:"無知な", r:"知識のある"},
+  {f:"知性感", l:"無責任な", r:"責任感のある"},
+  {f:"知性感", l:"知性のない", r:"知性のある"},
+  {f:"知性感", l:"愚かな", r:"賢明な"},
+  /* 安心感 Perceived Safety */
+  {f:"安心感", l:"不安な", r:"落ち着いた"},
+  {f:"安心感", l:"動揺している", r:"冷静な"},
+  {f:"安心感", l:"静かな", r:"驚いた"}
+];
+var EASE_ITEMS = [
+  "このロボットがそばにいると、教授に事情を説明しやすそうだ",
+  "このロボットがそばにいると、緊張が和らぎそうだ",
+  "このロボットがそばにいると、自分の気持ちを言葉にしやすそうだ"
+];
+var EMPATHY_DEGREE_LABELS = ["まったく\n感じなかった","あまり\n感じなかった","どちらとも\nいえない","やや\n感じた","とても\n感じた"];
+/* 日頃の性格：TIPI-J形式の10項目（7件法）。逆転項目は6・2・8・9・10番。 */
+var PERSONALITY_ITEMS = [
+  "活発で、外向的だと思う",
+  "他人に不満を持ち、もめごとを起こしやすいと思う",
+  "しっかりしていて、自分に厳しいと思う",
+  "心配性で、うろたえやすいと思う",
+  "新しいことが好きで、変わった考えをもつと思う",
+  "ひかえめで、おとなしいと思う",
+  "人に気をつかう、やさしい人間だと思う",
+  "だらしなく、うっかりしていると思う",
+  "冷静で、気分が安定していると思う",
+  "発想力に欠けた、平凡な人間だと思う"
+];
+var PERSONALITY_LABELS = ["全く違うと思う","おおよそ違うと思う","少し違うと思う","どちらでもない","少しそう思う","おおよそそう思う","強くそう思う"];
+var OBS_ITEMS = [
+  { key:"safety",              q:"学生は、気兼ねなく発言できているように見える" },
+  { key:"rapport_interviewer", q:"学生と教授の間に、信頼関係が築かれているように見える" },
+  { key:"rapport_robot",       q:"ロボットと学生の間に、信頼関係が築かれているように見える" },
+  { key:"disclosure",          q:"学生は、本音や深い悩みを話せているように見える" }
+];
+var LIKERT_LABELS = ["まったく\nそう思わない","あまり\nそう思わない","どちらとも\nいえない","やや\nそう思う","とても\nそう思う"];
+
+/* ================= state ================= */
+/* 回答の送信先：Google Apps Script のウェブアプリURL（…/exec）。
+   ここにURLを設定すると、完了画面に「回答を送信する」ボタンが表示され、
+   押すと次のJSONが text/plain でPOSTされる（CORSプリフライト回避のため）。
+     { "participant_code": 参加コード,
+       "headers": 回答CSVのヘッダー配列,
+       "row": 回答CSVの行配列（headersと同じ並び）,
+       "mouse_csv": マウス軌跡CSVの文字列 }
+   受け取り側（Apps Script）は、スプレッドシートへ1行追加し、
+   マウス軌跡CSVをDriveへ保存したうえで {"ok":true} を返すこと。
+   {"ok":true} が返らない場合は送信失敗として扱い、参加者には
+   再送（「別タブを開いて送信する」を含む）を案内する。
+   完了画面にCSVダウンロードや提出ページへのボタンは置かない。 */
+var SUBMIT_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwVROPeigx4EPFojaI7eU-fjW_uUnNIHPnx4Ll7HKZWbdMoFrbgp1VFlGyWExbII3KZ/exec";
+var state = {
+  code:null, startedAt:null, finishedAt:null,
+  videoVersion:"original", /* 字幕入り・ぼかし加工なしの映像のみ使用 */
+  profile:{ age:"", gender:"", category:"", lovot:"", sota:"", lovotContact:"", sotaContact:"", personality:[] },
+  preRobot:{ robot:"", impression:"", items:[] },  /* 最初に登場するロボットへの事前回答（写真提示時） */
+  preRobot2:{ robot:"", impression:"", items:[] },  /* 後半に登場するロボットへの事前回答（最初と同じ質問） */
+  order:[], orderGroup:"", trialIdx:0,
+  answers:{} /* condId -> {ease:[3], empathyDir:"", empathyDegree:"", obs:[4], free:"", watched:bool} */,
+  tracking:{} /* condId -> 再生回数・マウス軌跡等の記録 */,
+  gsPreAnswers:{ lovot:[], sota:[] }, /* Godspeed事前：各ロボットの登場前に写真を提示して実施 */
+  gsPostAnswers:{ lovot:[], sota:[] }, /* Godspeed事後：すべての映像の視聴後に実施 */
+  finalFree:{ lovot:"", sota:"", difference:"" },
+  srcOverride:{}
+};
+var started = false, finished = false;
+var submitting = false, submitted = false, altTabOpened = false;
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function genCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", s="";
+  for(var i=0;i<6;i++) s+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return "LV-"+s;
+}
+function setProgress(label, pct){
+  $("progressLabel").textContent = label;
+  $("progressFill").style.width = pct+"%";
+}
+var currentScreen = "screen-intro";
+function show(id){
+  currentScreen = id;
+  ["screen-intro","screen-profile","screen-trial","screen-expect","screen-godspeed","screen-done"].forEach(function(s){
+    $(s).classList.toggle("hidden", s!==id);
+  });
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+}
+
+/* ================= 前の画面に戻る =================
+   進むたびに今の画面を積み、「前の画面に戻る」で1つ前の画面へ戻る。
+   戻る際は入力途中の回答も保存し、戻った画面・再び進んだ画面では
+   回答が復元される（映像の視聴記録・マウス軌跡も保持される）。 */
+var navStack = [];
+function pushNav(desc){ navStack.push(desc); }
+function setRadio(name, value){
+  if(value===undefined || value===null || value==="") return;
+  var el = document.querySelector('input[name="'+name+'"][value="'+value+'"]');
+  if(el) el.checked = true;
+}
+function saveCurrentDraft(){
+  if(currentScreen==="screen-trial" && currentCond){
+    var c = collectTrial(false);
+    state.answers[currentCond.id] = {
+      ease:c.ease, empathyDir:c.empathyDir, empathyDegree:c.empathyDegree,
+      empathyReason:(currentCond.id===9 ? "" : $("empathyReason").value.trim()),
+      obs:c.obs, free:$("freeText").value.trim(), watched:watched
+    };
+  } else if(currentScreen==="screen-expect"){
+    saveExpectDraft();
+  } else if(currentScreen==="screen-godspeed"){
+    saveGsDraft();
+  }
+}
+function goBack(){
+  if(submitted || submitting) return; /* 送信中・送信後は前の画面に戻って修正できない */
+  if(!navStack.length) return;
+  saveCurrentDraft();
+  var desc = navStack.pop();
+  if(desc.screen==="screen-intro"){
+    setProgress("説明と同意", 4);
+    show("screen-intro");
+  } else if(desc.screen==="screen-profile"){
+    setProgress("参加コードとあなたについて", 12);
+    show("screen-profile");
+  } else if(desc.screen==="screen-trial"){
+    state.trialIdx = desc.trialIdx;
+    startTrial(true);
+  } else if(desc.screen==="screen-expect"){
+    state.trialIdx = desc.trialIdx;
+    startExpect(desc.robot, true);
+  } else if(desc.screen==="screen-godspeed"){
+    finished = false;
+    startGodspeed(true);
+  }
+}
+
+/* ================= video preload ================= */
+/* 同意画面（最初の画面）が表示された時点から全9本の先読みを開始し、
+   同意・属性画面に回答している間に読み込みを終えておく。
+   fetchで取得してBlob URL化し、映像画面ではそのURLで再生する。
+   取得に失敗した映像は通常のURLで読み込む（フォールバック）。
+   最初に表示する条件9（ロボットなし）を最優先で取得する。 */
+var preloadedSrc = {};  /* condId -> Blob URL（取得完了分） */
+var preloadState = {};  /* condId -> {loaded, total, done, failed} */
+var preloadStarted = false;
+function startPreloadAll(){
+  if(preloadStarted) return;
+  preloadStarted = true;
+  var ordered = CONDITIONS.slice().sort(function(a,b){
+    return (a.id===9 ? -1 : 0) - (b.id===9 ? -1 : 0);
+  });
+  ordered.forEach(function(cond){
+    if(state.srcOverride[cond.id] || isYouTube(cond.src)) return;
+    var st = { loaded:0, total:0, done:false, failed:false };
+    preloadState[cond.id] = st;
+    fetch(cond.src).then(function(res){
+      if(!res.ok || !res.body) throw new Error("fetch failed");
+      st.total = parseInt(res.headers.get("Content-Length") || "0", 10) || 0;
+      var reader = res.body.getReader();
+      var chunks = [];
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){
+            var blob = new Blob(chunks, { type:"video/mp4" });
+            preloadedSrc[cond.id] = URL.createObjectURL(blob);
+            st.loaded = blob.size; st.total = blob.size; st.done = true;
+            return;
+          }
+          chunks.push(r.value); st.loaded += r.value.length;
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function(){ st.failed = true; });
+  });
+}
+startPreloadAll();
+
+/* ================= consent ================= */
+function updateConsentBtn(){
+  $("btnConsent").disabled = !checks.every(function(x){ return x.checked; });
+}
+var checks = Array.prototype.slice.call(document.querySelectorAll(".consent-check"));
+checks.forEach(function(c){ c.addEventListener("change", updateConsentBtn); });
+$("btnConsent").addEventListener("click", function(){
+  if(!state.code){ state.code = genCode(); state.startedAt = new Date(); }
+  started = true;
+  pushNav({screen:"screen-intro"});
+  $("codeValue").textContent = state.code;
+  setProgress("参加コードとあなたについて", 12);
+  show("screen-profile");
+});
+$("btnCopyCode").addEventListener("click", function(){
+  var done=function(){ $("copyMsg").textContent="コピーしました。メモなどに貼って保存してください。"; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(state.code).then(done, function(){ $("copyMsg").textContent="コピーできませんでした。コードを手で控えてください。"; });
+  } else { $("copyMsg").textContent="この端末ではコピーできません。コードを手で控えてください。"; }
+});
+
+/* ================= profile ================= */
+(function buildPersonality(){
+  var html="";
+  PERSONALITY_ITEMS.forEach(function(q, i){
+    html += '<div class="likert" id="likertPers'+i+'"><div class="likert-q">'+(i+1)+'. 私は、'+q+'</div><div class="likert-opts seven">' +
+      [1,2,3,4,5,6,7].map(function(v){
+        var lab = (v===1||v===4||v===7) ? PERSONALITY_LABELS[v-1] : "";
+        return '<label class="likert-opt"><input type="radio" name="pers'+i+'" value="'+v+'" aria-label="'+PERSONALITY_LABELS[v-1]+'" /><span>'+v+'<small>'+lab+'</small></span></label>';
+      }).join("") + '</div></div>';
+  });
+  $("personalityArea").innerHTML = html;
+})();
+function collectPersonality(markMissing){
+  var vals=[], firstMissing=null;
+  for(var i=0;i<PERSONALITY_ITEMS.length;i++){
+    var v=radioVal("pers"+i); vals.push(v);
+    var lk=$("likertPers"+i);
+    if(!v){ lk.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lk; }
+    else lk.classList.remove("missing");
+  }
+  return { vals:vals, complete:vals.every(Boolean), firstMissing:firstMissing };
+}
+function radioVal(name){
+  var el=document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : "";
+}
+$("btnProfileNext").addEventListener("click", function(){
+  var age = $("ageInput").value.trim();
+  var gender = radioVal("gender");
+  var category = radioVal("category");
+  var pers = collectPersonality(true);
+  if(!age || isNaN(+age) || +age < 18 || +age > 99 || !gender || !category || !pers.complete){
+    $("profileErr").classList.remove("hidden");
+    if(pers.firstMissing && age && gender && category)
+      pers.firstMissing.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  $("profileErr").classList.add("hidden");
+  /* LOVOT／Sotaの認知・接触経験は、ロボットなし映像の後、次に登場する
+     ロボットの写真提示時（印象の質問の前）に聞くため、ここでは空のままにする。 */
+  state.profile = { age:age, gender:gender, category:category,
+    lovot:state.profile.lovot||"", sota:state.profile.sota||"",
+    lovotContact:state.profile.lovotContact||"", sotaContact:state.profile.sotaContact||"",
+    personality:pers.vals };
+  /* 条件9（ロボットなし）を最初に固定し、LOVOT先行／Sota先行をランダム割当て。
+     各ロボットの4映像内では順序をランダム化する。 */
+  if(!state.order.length){
+    var lovotBlock = shuffle([1,2,3,4]);
+    var sotaBlock = shuffle([5,6,7,8]);
+    if(Math.random() < 0.5){
+      state.orderGroup = "lovot_first";
+      state.order = [9].concat(lovotBlock, sotaBlock);
+    } else {
+      state.orderGroup = "sota_first";
+      state.order = [9].concat(sotaBlock, lovotBlock);
+    }
+  }
+  state.trialIdx = 0;
+  pushNav({screen:"screen-profile"});
+  startTrial(true);
+});
+
+/* ================= trial ================= */
+var currentCond = null, watched = false, ytTimer = null;
+/* 【動作確認用の一時設定】true の間は、映像を最後まで視聴しなくても評価を確定して次へ進める。
+   本調査に戻すときは false にする（視聴完了が必須に戻る）。 */
+var ALLOW_SKIP_WATCH = true;
+
+function condById(id){ return CONDITIONS.filter(function(c){ return c.id===id; })[0]; }
+function srcOf(cond){
+  if(state.srcOverride[cond.id]) return state.srcOverride[cond.id];
+  if(preloadedSrc[cond.id]) return preloadedSrc[cond.id]; /* 先読み済み */
+  return cond.src; /* 字幕入り・ぼかし加工なし */
+}
+function isYouTube(url){ return /youtube\.com|youtu\.be/.test(url||""); }
+function ytId(url){
+  var m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? m[1] : null;
+}
+
+function startTrial(restore){
+  var condId = state.order[state.trialIdx];
+  currentCond = condById(condId);
+  watched = false;
+  if(!(restore && state.tracking[condId])){
+    state.tracking[condId] = { play:0, replay:0, pause:0, seek:0, ended:0, clicks:0,
+      watchSec:0, mouse:[], startedAt:Date.now() };
+  }
+  $("trialInstruction").innerHTML = (condId===9)
+    ? "<b>音声を必ず聞きながら</b>映像をご覧ください。ミュート（消音）にしないでください。【動作確認用の一時設定】映像を最後まで視聴しなくても、下の評価に回答すれば次へ進めます。"
+    : "<b>音声を必ず聞きながら</b>、中央のロボットの動きに注目して映像をご覧ください。ミュート（消音）にしないでください。【動作確認用の一時設定】映像を最後まで視聴しなくても、下の評価に回答すれば次へ進めます。";
+  if(ytTimer){ clearInterval(ytTimer); ytTimer=null; }
+
+  $("trialTitle").textContent = "映像" + (state.trialIdx+1);
+  $("trialCount").textContent = (state.trialIdx+1) + "本目 / " + CONDITIONS.length + "本";
+  var dots="";
+  for(var i=0;i<CONDITIONS.length;i++){
+    dots += '<span class="dot'+(i<state.trialIdx?" done":(i===state.trialIdx?" now":""))+'"></span>';
+  }
+  $("trialDots").innerHTML = dots;
+  setProgress("映像 "+(state.trialIdx+1)+" / " + CONDITIONS.length + " の視聴と評価", 16 + state.trialIdx*8);
+  $("trialErr").classList.add("hidden");
+
+  buildVideo();
+  buildForms();
+  if(restore){
+    var ans = state.answers[condId];
+    if(ans){
+      (ans.ease||[]).forEach(function(v,i){ setRadio("ease"+i, v); });
+      setRadio("empathyDir", ans.empathyDir);
+      setRadio("empathyDegree", ans.empathyDegree);
+      (ans.obs||[]).forEach(function(v,i){ setRadio("obs"+i, v); });
+      $("empathyReason").value = ans.empathyReason || "";
+      $("freeText").value = ans.free || "";
+      if(ans.watched || state.tracking[condId].ended>0) setWatched();
+    }
+  }
+  updateTrialState();
+  show("screen-trial");
+}
+
+function setWatched(){
+  if(watched) return;
+  watched = true;
+  $("watchStatus").textContent = "✓ 視聴が完了しました。下の評価にお答えください。";
+  $("watchStatus").classList.add("ok");
+  updateTrialState();
+}
+
+function attachMouseTracking(frame, getVideoTime){
+  var tr = state.tracking[currentCond.id];
+  var lastAt = 0;
+  frame.addEventListener("pointermove", function(e){
+    var now = Date.now();
+    if(now - lastAt < 100) return; /* 100ms間隔でサンプリング */
+    lastAt = now;
+    var r = frame.getBoundingClientRect();
+    if(!r.width || !r.height) return;
+    var x = (e.clientX - r.left) / r.width;
+    var y = (e.clientY - r.top) / r.height;
+    if(x < 0 || x > 1 || y < 0 || y > 1) return;
+    var vt = getVideoTime ? getVideoTime() : "";
+    tr.mouse.push([now - tr.startedAt, (vt===""||vt===null||isNaN(vt)) ? "" : Math.round(vt*100)/100,
+      Math.round(x*1000)/1000, Math.round(y*1000)/1000]);
+  });
+  frame.addEventListener("pointerdown", function(){ tr.clicks++; });
+}
+
+function buildVideo(){
+  var area = $("videoArea");
+  var src = srcOf(currentCond);
+  var tr = state.tracking[currentCond.id];
+  if(ALLOW_SKIP_WATCH){
+    $("watchStatus").textContent = "【動作確認用の一時設定】映像を最後まで視聴しなくても進めます";
+    $("watchStatus").classList.add("ok");
+  } else {
+    $("watchStatus").textContent = "▶ まだ視聴が完了していません";
+    $("watchStatus").classList.remove("ok");
+  }
+  area.innerHTML = "";
+
+  if(isYouTube(src) && ytId(src)){
+    var frame=document.createElement("div"); frame.className="video-frame";
+    frame.innerHTML = '<iframe src="https://www.youtube.com/embed/'+ytId(src)+'?rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="実験映像"></iframe>';
+    area.appendChild(frame);
+    attachMouseTracking(frame, null);
+    var p=document.createElement("p"); p.className="small"; p.style.marginTop="10px";
+    p.textContent="動画を再生し、最後まで視聴したら下のボタンを押してください。";
+    area.appendChild(p);
+    var b=document.createElement("button"); b.className="btn btn-sub"; b.type="button";
+    b.textContent="最後まで視聴しました";
+    b.addEventListener("click", function(){ tr.play++; tr.ended++; setWatched(); });
+    area.appendChild(b);
+    return;
+  }
+
+  var vid=document.createElement("video");
+  vid.setAttribute("controls",""); vid.setAttribute("playsinline","");
+  /* 映像は854x480・映像約500kbpsに軽量化し、再生開始に必要な情報（moov）を
+     先頭に配置済み（faststart）。同意画面の表示時点から全9本を先読みして
+     いるため、通常は読み込み済みのBlob URLで再生がすぐ始まる。
+     再生前は黒いposter画像で黒画面にし、過去の映像の静止画や先頭フレームが
+     一瞬表示されるのを防ぐ。src末尾の ?v=3 は旧ファイルのキャッシュ回避用。 */
+  vid.setAttribute("preload","auto");
+  vid.setAttribute("poster","data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='black'/%3E%3C/svg%3E");
+  vid.src = src;
+  var frame2=document.createElement("div"); frame2.className="video-frame";
+  frame2.appendChild(vid); area.appendChild(frame2);
+  var loadMsg=document.createElement("p"); loadMsg.className="small";
+  loadMsg.style.marginTop="8px"; loadMsg.setAttribute("aria-live","polite");
+  loadMsg.textContent="映像を読み込んでいます…";
+  area.appendChild(loadMsg);
+  function updLoad(){
+    if(!vid.paused && !vid.ended) return;
+    var pct = 0;
+    if(vid.duration){
+      var b = vid.buffered.length ? vid.buffered.end(vid.buffered.length-1) : 0;
+      pct = Math.round(b / vid.duration * 100);
+    }
+    /* 先読み（fetch）の進捗も反映する */
+    var st = preloadState[currentCond.id];
+    if(st && st.done) pct = 100;
+    else if(st && st.total) pct = Math.max(pct, Math.round(st.loaded / st.total * 100));
+    pct = Math.min(100, pct);
+    loadMsg.textContent = pct >= 100
+      ? "映像の読み込みが完了しました。再生ボタンを押してください。"
+      : "映像を読み込んでいます… " + pct + "%";
+    if(pct >= 100 && loadTimer){ clearInterval(loadTimer); loadTimer = null; }
+  }
+  var loadTimer = setInterval(updLoad, 300);
+  updLoad();
+  vid.addEventListener("progress", updLoad);
+  vid.addEventListener("canplay", updLoad);
+  vid.addEventListener("playing", function(){
+    if(loadTimer){ clearInterval(loadTimer); loadTimer = null; }
+    loadMsg.textContent="";
+  });
+  vid.addEventListener("waiting", function(){ loadMsg.textContent="映像を読み込んでいます…"; });
+  attachMouseTracking(frame2, function(){ return vid.currentTime; });
+  var lastVt = null;
+  vid.addEventListener("play", function(){
+    tr.play++;
+    if(tr.ended > 0) tr.replay++; /* 最後まで見た後の再再生 */
+    lastVt = vid.currentTime;
+  });
+  vid.addEventListener("pause", function(){ if(!vid.ended) tr.pause++; lastVt = null; });
+  vid.addEventListener("seeking", function(){ tr.seek++; lastVt = null; });
+  vid.addEventListener("timeupdate", function(){
+    var ct = vid.currentTime;
+    if(lastVt !== null && !vid.paused){
+      var d = ct - lastVt;
+      if(d > 0 && d < 2) tr.watchSec += d;
+    }
+    lastVt = ct;
+  });
+  vid.addEventListener("ended", function(){ tr.ended++; lastVt = null; setWatched(); });
+  vid.addEventListener("error", function(){ showPlaceholder(area); }, true);
+  setTimeout(function(){
+    if(vid.readyState===0 && vid.networkState===3){ showPlaceholder(area); }
+  }, 2500);
+}
+
+function showPlaceholder(area){
+  if(watched) return;
+  area.innerHTML =
+    '<div class="placeholder">' +
+      '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--ink2)"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>' +
+      '<div class="ph-title">映像準備中</div>' +
+      '<p class="small" style="max-width:420px">この映像はまだ設定されていません。実験の実施にあたっては、研究担当者が映像を配置してからご案内します。<br />（動作確認用のプレビューでは、下のボタンで評価へ進めます）</p>' +
+    '</div>';
+  var b=document.createElement("button"); b.className="btn btn-ghost"; b.type="button";
+  b.style.marginTop="10px"; b.textContent="プレビュー用：視聴したことにする";
+  b.addEventListener("click", setWatched);
+  area.appendChild(b);
+}
+
+function gsHtmlFor(prefix){
+  var html="", lastF="";
+  GODSPEED.forEach(function(item, i){
+    if(item.f!==lastF){ html += (lastF?'</div>':'') + '<div class="gs-group" data-factor="'+item.f+'">'; lastF=item.f; }
+    html += '<div class="gs-row" id="'+prefix+'row'+i+'">' +
+      '<span class="gs-adj left">'+item.l+'</span>' +
+      '<span class="gs-opts">' +
+      [1,2,3,4,5].map(function(v){
+        return '<label class="gs-opt"><input type="radio" name="'+prefix+i+'" value="'+v+'" /><i></i></label>';
+      }).join("") +
+      '</span>' +
+      '<span class="gs-adj right">'+item.r+'</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+var EASE_ITEMS_BASE = [
+  "教授に事情を説明しやすそうだ",
+  "緊張が和らぎそうだ",
+  "自分の気持ちを言葉にしやすそうだ"
+];
+function buildForms(){
+  var isBase = (currentCond.id === 9);
+  var easeItems = isBase ? EASE_ITEMS_BASE : EASE_ITEMS;
+  /* Ease (Likert) */
+  var eHtml="";
+  easeItems.forEach(function(q, i){
+    eHtml += '<div class="likert" id="likert'+i+'"><div class="likert-q">'+(i+1)+'. '+q+'</div><div class="likert-opts">' +
+      [1,2,3,4,5].map(function(v){
+        var lab = LIKERT_LABELS[v-1].replace(/\n/g,"<br />");
+        return '<label class="likert-opt"><input type="radio" name="ease'+i+'" value="'+v+'" /><span>'+v+'<small>'+lab+'</small></span></label>';
+      }).join("") + '</div></div>';
+  });
+  $("easeArea").innerHTML = eHtml;
+
+  /* Empathy (direction + degree) — ロボットなし映像では非表示。
+     程度の質問は、共感の向きの選択の後、「ロボットのどのような動作から
+     そう思いましたか」の自由記述の前に置く。 */
+  $("empathyBlock").classList.toggle("hidden", isBase);
+  var emHtml = '<div class="likert" id="likertEmpathyDegree" style="border-bottom:none">' +
+    '<div class="likert-q">このロボットは、どの程度共感していると感じましたか。</div><div class="likert-opts">' +
+    [1,2,3,4,5].map(function(v){
+      var lab = EMPATHY_DEGREE_LABELS[v-1].replace(/\n/g,"<br />");
+      return '<label class="likert-opt"><input type="radio" name="empathyDegree" value="'+v+'" /><span>'+v+'<small>'+lab+'</small></span></label>';
+    }).join("") + '</div></div>';
+  $("empathyDegreeArea").innerHTML = emHtml;
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="empathyDir"]'), function(el){ el.checked = false; });
+  $("empathyDirArea").classList.remove("missing");
+  $("empathyReason").value = "";
+
+  /* Observer ratings (Likert) — ロボットなし映像ではロボットとの信頼関係の項目を除く */
+  var oHtml="", obsNo=0;
+  OBS_ITEMS.forEach(function(item, i){
+    if(isBase && item.key === "rapport_robot") return;
+    obsNo++;
+    oHtml += '<div class="likert" id="likertObs'+i+'"><div class="likert-q">'+obsNo+'. '+item.q+'</div><div class="likert-opts">' +
+      [1,2,3,4,5].map(function(v){
+        var lab = LIKERT_LABELS[v-1].replace(/\n/g,"<br />");
+        return '<label class="likert-opt"><input type="radio" name="obs'+i+'" value="'+v+'" /><span>'+v+'<small>'+lab+'</small></span></label>';
+      }).join("") + '</div></div>';
+  });
+  $("obsArea").innerHTML = oHtml;
+
+  /* ロボットなし映像では「ロボットについて」と聞かない */
+  $("freeTextDesc").textContent = isBase
+    ? "この映像について、気づいたこと・感じたことがあればご自由にお書きください（任意）。"
+    : "この映像やロボットについて、気づいたこと・感じたことがあればご自由にお書きください（任意）。";
+  $("freeText").value = "";
+
+  Array.prototype.forEach.call(document.querySelectorAll('#easeArea input, #empathyDegreeArea input, #empathyDirArea input, #obsArea input'), function(el){
+    el.addEventListener("change", updateTrialState);
+  });
+}
+
+function collectTrial(markMissing){
+  var isBase = (currentCond.id === 9);
+  var ease=[], firstMissing=null;
+  for(var j=0;j<3;j++){
+    var ev=radioVal("ease"+j); ease.push(ev);
+    var lk=$("likert"+j);
+    if(!ev){ lk.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lk; }
+    else lk.classList.remove("missing");
+  }
+  var empathyDir = isBase ? "" : radioVal("empathyDir");
+  var empathyDegree = isBase ? "" : radioVal("empathyDegree");
+  if(!isBase){
+    var lkD=$("empathyDirArea");
+    if(!empathyDir){ lkD.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lkD; }
+    else lkD.classList.remove("missing");
+    var lkE=$("likertEmpathyDegree");
+    if(!empathyDegree){ lkE.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lkE; }
+    else lkE.classList.remove("missing");
+  }
+  var obs=[];
+  for(var k=0;k<OBS_ITEMS.length;k++){
+    if(isBase && OBS_ITEMS[k].key === "rapport_robot"){ obs.push(""); continue; }
+    var ov=radioVal("obs"+k); obs.push(ov);
+    var lkO=$("likertObs"+k);
+    if(!ov){ lkO.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lkO; }
+    else lkO.classList.remove("missing");
+  }
+  var complete = ease.every(Boolean) && (isBase || (!!empathyDir && !!empathyDegree)) &&
+    obs.every(function(v, idx){ return (isBase && OBS_ITEMS[idx].key==="rapport_robot") || !!v; });
+  return { ease:ease, empathyDir:empathyDir, empathyDegree:empathyDegree, obs:obs, complete:complete, firstMissing:firstMissing };
+}
+
+function updateTrialState(){
+  var isBase = (currentCond.id === 9);
+  var c = collectTrial(false);
+  var remain = c.ease.filter(function(v){ return !v; }).length +
+    (isBase ? 0 : ((c.empathyDir ? 0 : 1) + (c.empathyDegree ? 0 : 1))) +
+    c.obs.filter(function(v, idx){ return !(isBase && OBS_ITEMS[idx].key==="rapport_robot") && !v; }).length;
+  var msg="";
+  if(!watched && !ALLOW_SKIP_WATCH) msg = "映像の視聴が完了すると、ボタンを押せるようになります。";
+  else if(remain>0) msg = "あと <b>"+remain+"</b> 項目です。";
+  else msg = "すべての項目に回答しました。";
+  $("remainText").innerHTML = msg;
+  $("btnTrialNext").disabled = !((watched || ALLOW_SKIP_WATCH) && c.complete);
+  $("btnTrialNext").textContent = state.trialIdx<CONDITIONS.length-1 ? "評価を確定して次の映像へ" : "評価を確定して次へ（ロボットの印象評価）";
+}
+
+$("btnTrialNext").addEventListener("click", function(){
+  var c = collectTrial(true);
+  if((!watched && !ALLOW_SKIP_WATCH) || !c.complete){
+    $("trialErr").classList.remove("hidden");
+    if(c.firstMissing) c.firstMissing.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  $("trialErr").classList.add("hidden");
+  state.answers[currentCond.id] = {
+    ease:c.ease, empathyDir:c.empathyDir, empathyDegree:c.empathyDegree,
+    empathyReason:(currentCond.id===9 ? "" : $("empathyReason").value.trim()),
+    obs:c.obs, free:$("freeText").value.trim(), watched:watched /* 一時設定で未視聴のまま進んだ場合は false のまま記録される */
+  };
+  pushNav({screen:"screen-trial", trialIdx:state.trialIdx});
+  if(currentCond.id===9){ state.trialIdx++; startExpect(firstRobot(), true); }
+  else if(state.trialIdx<CONDITIONS.length-1){
+    state.trialIdx++;
+    /* 後半のロボットに切り替わる前に、そのロボットの写真を見せて、
+       最初に登場したロボットとまったく同じ質問
+       （認知・接触経験2項目、印象の自由記述、期待3項目、Godspeed24項目）を聞く */
+    if(state.trialIdx===5) startExpect(secondRobot(), true); else startTrial(true);
+  }
+  else { startGodspeed(true); }
+});
+
+/* ================= robot photo: impression & expectation (pre) ================= */
+var expectRobot = "LOVOT"; /* 現在、写真を提示して質問しているロボット */
+function firstRobot(){
+  return state.orderGroup === "sota_first" ? "Sota" : "LOVOT";
+}
+function secondRobot(){
+  return state.orderGroup === "sota_first" ? "LOVOT" : "Sota";
+}
+function collectExpect(markMissing){
+  var vals=[], firstMissing=null;
+  /* 認知・接触経験は、写真提示時に、写真のロボットについてのみ
+     2項目を印象の質問の前で必須として聞く（写真と違うロボットについて
+     ここでは聞かない）。どちらのロボットも登場前に同じ質問をする。 */
+  var familiarity={}, famRemain=0;
+  var famPairs = expectRobot==="Sota"
+    ? [["sota","famSota"],["sotaContact","famSotaContact"]]
+    : [["lovot","famLovot"],["lovotContact","famLovotContact"]];
+  famPairs.forEach(function(pair){
+    var fv=radioVal(pair[0]); familiarity[pair[0]]=fv;
+    var fld=$(pair[1]);
+    if(!fv){ famRemain++; fld.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=fld; }
+    else fld.classList.remove("missing");
+  });
+  for(var i=0;i<3;i++){
+    var v=radioVal("expect"+i); vals.push(v);
+    var lk=$("likertExpect"+i);
+    if(!v){ lk.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=lk; }
+    else lk.classList.remove("missing");
+  }
+  /* Godspeed事前：写真のロボットについて、登場前に実施する
+     （最後の事後Godspeedと同じ24項目。自由記述の後に置き、
+     自由記述が形容詞に引っ張られないようにする） */
+  var gs=collectGs("pre_gs", markMissing);
+  if(markMissing && !firstMissing) firstMissing=gs.firstMissing;
+  return { vals:vals, familiarity:familiarity, famRemain:famRemain,
+    gsVals:gs.vals, gsRemain:gs.vals.filter(function(v){ return !v; }).length,
+    complete:vals.every(Boolean) && famRemain===0 && gs.complete, firstMissing:firstMissing };
+}
+function updateExpectState(){
+  var c=collectExpect(false);
+  var remain=c.vals.filter(function(v){ return !v; }).length + c.famRemain + c.gsRemain;
+  $("expectRemainText").innerHTML = remain>0 ? "あと <b>"+remain+"</b> 項目です。" : "すべての項目に回答しました。";
+  $("btnExpectNext").disabled = !c.complete;
+}
+function startExpect(robot, restore){
+  expectRobot = robot;
+  var isFirst = (robot === firstRobot());
+  var img = $("expectPhoto");
+  img.src = robot==="Sota" ? "images/sota.jpg" : "images/lovot.jpg";
+  img.alt = "次に面談に登場するロボットの写真";
+  if(isFirst){
+    $("expectTitle").textContent = "次に登場するロボットについて";
+    $("expectIntro").innerHTML = "ロボットのいない面談映像をご覧いただきました。<b>この後、面談にこのロボット（"+robot+"）が登場します。</b>まず、このロボットについての印象をお答えください。";
+    $("btnExpectNext").textContent = "回答して、ロボットの登場する映像へ";
+    setProgress("登場するロボットについての印象", 22);
+  } else {
+    $("expectTitle").textContent = "次に登場するロボットについて";
+    $("expectIntro").innerHTML = "ここからは、<b>こちらのロボット（"+robot+"）が面談に登場します。</b>まず、このロボットについての印象をお答えください。";
+    $("btnExpectNext").textContent = "回答して、ロボットの登場する映像へ";
+    setProgress("登場するロボットについての印象", 54);
+  }
+  /* 写真のロボットについての2項目のみ表示し、もう一方は表示しない */
+  $("famLovot").classList.toggle("hidden", robot!=="LOVOT");
+  $("famLovotContact").classList.toggle("hidden", robot!=="LOVOT");
+  $("famSota").classList.toggle("hidden", robot!=="Sota");
+  $("famSotaContact").classList.toggle("hidden", robot!=="Sota");
+  $("familiarityTitle").textContent = "このロボット（"+robot+"）について";
+  $("familiarityDesc").textContent = "まず、写真のロボット（"+robot+"）についてお答えください（すべて必須）。";
+  var html="";
+  EASE_ITEMS.forEach(function(q, i){
+    html += '<div class="likert" id="likertExpect'+i+'"><div class="likert-q">'+(i+1)+'. '+q+'</div><div class="likert-opts">' +
+      [1,2,3,4,5].map(function(v){
+        var lab = LIKERT_LABELS[v-1].replace(/\n/g,"<br />");
+        return '<label class="likert-opt"><input type="radio" name="expect'+i+'" value="'+v+'" /><span>'+v+'<small>'+lab+'</small></span></label>';
+      }).join("") + '</div></div>';
+  });
+  $("expectArea").innerHTML = html;
+  $("expectGsTitle").textContent = "このロボット（"+robot+"）の印象について";
+  $("expectGsArea").innerHTML = gsHtmlFor("pre_gs");
+  $("expectImpression").value = "";
+  $("expectErr").classList.add("hidden");
+  if(restore){
+    var rec = isFirst ? state.preRobot : state.preRobot2;
+    if(rec && rec.robot===robot){
+      $("expectImpression").value = rec.impression || "";
+      (rec.items||[]).forEach(function(v,i){ setRadio("expect"+i, v); });
+    }
+    if(robot==="Sota"){
+      setRadio("sota", state.profile.sota);
+      setRadio("sotaContact", state.profile.sotaContact);
+    } else {
+      setRadio("lovot", state.profile.lovot);
+      setRadio("lovotContact", state.profile.lovotContact);
+    }
+    (state.gsPreAnswers[robot==="Sota" ? "sota" : "lovot"]||[]).forEach(function(v,i){
+      setRadio("pre_gs"+i, v);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#expectArea input, #familiarityBlock input, #expectGsArea input'), function(el){
+    el.addEventListener("change", updateExpectState);
+  });
+  updateExpectState();
+  show("screen-expect");
+}
+function saveExpectDraft(){
+  var c=collectExpect(false);
+  var rec = { robot:expectRobot, impression:$("expectImpression").value.trim(), items:c.vals };
+  if(expectRobot==="Sota"){
+    if(c.familiarity.sota) state.profile.sota = c.familiarity.sota;
+    if(c.familiarity.sotaContact) state.profile.sotaContact = c.familiarity.sotaContact;
+  } else {
+    if(c.familiarity.lovot) state.profile.lovot = c.familiarity.lovot;
+    if(c.familiarity.lovotContact) state.profile.lovotContact = c.familiarity.lovotContact;
+  }
+  if(expectRobot === firstRobot()) state.preRobot = rec; else state.preRobot2 = rec;
+  state.gsPreAnswers[expectRobot==="Sota" ? "sota" : "lovot"] = c.gsVals;
+}
+$("btnExpectNext").addEventListener("click", function(){
+  var c=collectExpect(true);
+  if(!c.complete){
+    $("expectErr").classList.remove("hidden");
+    if(c.firstMissing) c.firstMissing.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  $("expectErr").classList.add("hidden");
+  var rec = { robot:expectRobot, impression:$("expectImpression").value.trim(), items:c.vals };
+  var isFirst = (expectRobot === firstRobot());
+  if(expectRobot==="Sota"){
+    state.profile.sota = c.familiarity.sota;
+    state.profile.sotaContact = c.familiarity.sotaContact;
+  } else {
+    state.profile.lovot = c.familiarity.lovot;
+    state.profile.lovotContact = c.familiarity.lovotContact;
+  }
+  if(isFirst) state.preRobot = rec; else state.preRobot2 = rec;
+  state.gsPreAnswers[expectRobot==="Sota" ? "sota" : "lovot"] = c.gsVals;
+  pushNav({screen:"screen-expect", robot:expectRobot, trialIdx:state.trialIdx});
+  startTrial(true);
+});
+
+/* ================= godspeed (事前は写真提示時 collectExpect 内、事後は全映像の後) ================= */
+function collectGs(prefix, markMissing){
+  var vals=[], firstMissing=null;
+  for(var i=0;i<24;i++){
+    var v=radioVal(prefix+i); vals.push(v);
+    var row=$(prefix+"row"+i);
+    if(!v){ row.classList.add("missing"); if(markMissing && !firstMissing) firstMissing=row; }
+    else row.classList.remove("missing");
+  }
+  return { vals:vals, complete: vals.every(Boolean), firstMissing:firstMissing };
+}
+function updateGsState(){
+  var a=collectGs("lovot_gs", false), b=collectGs("sota_gs", false);
+  var ra=a.vals.filter(function(v){ return !v; }).length;
+  var rb=b.vals.filter(function(v){ return !v; }).length;
+  $("gsRemainText").innerHTML = (ra+rb>0)
+    ? "あと <b>"+(ra+rb)+"</b> 項目です（LOVOT "+ra+" ／ Sota "+rb+"）。"
+    : "すべての項目に回答しました。";
+  $("btnGsNext").disabled = !(a.complete && b.complete);
+}
+function saveGsDraft(){
+  var a=collectGs("lovot_gs", false), b=collectGs("sota_gs", false);
+  state.gsPostAnswers = { lovot:a.vals, sota:b.vals };
+  state.finalFree = { lovot:$("freeLovot").value.trim(), sota:$("freeSota").value.trim(),
+    difference:$("freeDifference").value.trim() };
+}
+function startGodspeed(restore){
+  /* 事後Godspeedは、映像に先に登場したロボットから順に表示する
+     （LOVOT先行の参加者はLOVOT→Sota、Sota先行の参加者はSota→LOVOT） */
+  var first = firstRobot();
+  var blocks = first==="Sota" ? ["gsBlockSota","gsBlockLovot"] : ["gsBlockLovot","gsBlockSota"];
+  blocks.forEach(function(id){ $("gsBlocks").appendChild($(id)); });
+  var fields = first==="Sota" ? ["freeFieldSota","freeFieldLovot"] : ["freeFieldLovot","freeFieldSota"];
+  fields.forEach(function(id){ $("freeFields").appendChild($(id)); });
+  $("gsLovotArea").innerHTML = gsHtmlFor("lovot_gs");
+  $("gsSotaArea").innerHTML = gsHtmlFor("sota_gs");
+  if(restore){
+    (state.gsPostAnswers.lovot||[]).forEach(function(v,i){ setRadio("lovot_gs"+i, v); });
+    (state.gsPostAnswers.sota||[]).forEach(function(v,i){ setRadio("sota_gs"+i, v); });
+    $("freeLovot").value = state.finalFree.lovot || "";
+    $("freeSota").value = state.finalFree.sota || "";
+    $("freeDifference").value = state.finalFree.difference || "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#gsLovotArea input, #gsSotaArea input'), function(el){
+    el.addEventListener("change", updateGsState);
+  });
+  $("gsErr").classList.add("hidden");
+  setProgress("ロボットごとの印象評価", 96);
+  updateGsState();
+  show("screen-godspeed");
+}
+$("btnGsNext").addEventListener("click", function(){
+  var a=collectGs("lovot_gs", true), b=collectGs("sota_gs", true);
+  if(!a.complete || !b.complete){
+    $("gsErr").classList.remove("hidden");
+    var fm = a.firstMissing || b.firstMissing;
+    if(fm) fm.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  $("gsErr").classList.add("hidden");
+  state.gsPostAnswers = { lovot:a.vals, sota:b.vals };
+  state.finalFree = { lovot:$("freeLovot").value.trim(), sota:$("freeSota").value.trim(),
+    difference:$("freeDifference").value.trim() };
+  pushNav({screen:"screen-godspeed"});
+  finish();
+});
+
+/* ================= finish / CSV ================= */
+function finish(){
+  state.finishedAt = new Date();
+  finished = true;
+  $("codeValueDone").textContent = state.code;
+  var mins = Math.round((state.finishedAt - state.startedAt)/60000);
+  $("doneMeta").textContent = "回答日時：" + fmtDate(state.finishedAt) + "／所要時間：約" + mins + "分";
+  prepareSubmitData();
+  setProgress("完了", 100);
+  $("progressLabel").textContent = "完了";
+  show("screen-done");
+}
+function fmtDate(d){
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+function csvCell(v){
+  v = (v===null||v===undefined) ? "" : String(v);
+  return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v;
+}
+function mouseSummary(tr){
+  var m = (tr && tr.mouse) || [];
+  if(!m.length) return { n:0, meanX:"", meanY:"", left:"", center:"", right:"" };
+  var sx=0, sy=0, left=0, center=0, right=0;
+  m.forEach(function(p){
+    sx += p[2]; sy += p[3];
+    if(p[2] < 1/3) left++; else if(p[2] < 2/3) center++; else right++;
+  });
+  function pct(v){ return Math.round(v/m.length*1000)/10; }
+  return { n:m.length,
+    meanX:Math.round(sx/m.length*1000)/1000, meanY:Math.round(sy/m.length*1000)/1000,
+    left:pct(left), center:pct(center), right:pct(right) };
+}
+/* 回答本体のヘッダー配列と行配列。
+   Googleスプレッドシート送信（SUBMIT_ENDPOINT_URL）で使う。 */
+function buildCsvData(){
+  var head = ["participant_code","started_at","finished_at","age","gender","category","lovot_familiarity","sota_familiarity","lovot_contact","sota_contact"];
+  for(var pi=1;pi<=10;pi++) head.push("tipi"+(pi<10?"0":"")+pi);
+  head.push("personality_extraversion","personality_agreeableness","personality_conscientiousness","personality_neuroticism","personality_openness");
+  head.push("video_version","order_group","presentation_order");
+  [1,2,3,4,5,6,7,8,9].forEach(function(c){ head.push("position_of_cond"+c); });
+  head.push("pre_robot_type","pre_impression_free_text","pre_expect1","pre_expect2","pre_expect3");
+  [1,2,3,4,5,6,7,8,9].forEach(function(c){
+    if(c===9) head.push("cond9_robot_type");
+    for(var j=1;j<=3;j++) head.push("cond"+c+"_ease"+j);
+    head.push("cond"+c+"_empathy_direction");
+    head.push("cond"+c+"_empathy_degree");
+    head.push("cond"+c+"_empathy_reason_free_text");
+    OBS_ITEMS.forEach(function(item){ head.push("cond"+c+"_"+item.key); });
+    head.push("cond"+c+"_free_text");
+    head.push("cond"+c+"_watched_complete");
+    head.push("cond"+c+"_play_count");
+    head.push("cond"+c+"_replay_count");
+    head.push("cond"+c+"_pause_count");
+    head.push("cond"+c+"_seek_count");
+    head.push("cond"+c+"_ended_count");
+    head.push("cond"+c+"_watch_seconds");
+    head.push("cond"+c+"_mouse_samples");
+    head.push("cond"+c+"_mouse_mean_x");
+    head.push("cond"+c+"_mouse_mean_y");
+    head.push("cond"+c+"_mouse_left_pct");
+    head.push("cond"+c+"_mouse_center_pct");
+    head.push("cond"+c+"_mouse_right_pct");
+  });
+  /* Godspeed：事前（各ロボットの登場前に写真を提示して実施）と
+     事後（すべての映像の視聴後に実施）を区別して記録する */
+  for(var i=1;i<=24;i++) head.push("lovot_pre_gs"+(i<10?"0":"")+i);
+  for(var k=1;k<=24;k++) head.push("sota_pre_gs"+(k<10?"0":"")+k);
+  for(var i2=1;i2<=24;i2++) head.push("lovot_post_gs"+(i2<10?"0":"")+i2);
+  for(var k2=1;k2<=24;k2++) head.push("sota_post_gs"+(k2<10?"0":"")+k2);
+  head.push("lovot_final_free_text");
+  head.push("sota_final_free_text");
+  head.push("final_difference_free_text");
+  head.push("second_pre_robot_type","second_pre_impression_free_text","second_pre_expect1","second_pre_expect2","second_pre_expect3");
+  var pers = state.profile.personality || [];
+  function persScore(a, bReverse){ /* a:通常項目, bReverse:逆転項目（いずれも1始まり） */
+    var x=+pers[a-1], y=+pers[bReverse-1];
+    if(!x || !y) return "";
+    return Math.round(((x + (8-y)) / 2) * 100) / 100;
+  }
+  var row = [state.code, fmtDate(state.startedAt), fmtDate(state.finishedAt),
+    state.profile.age, state.profile.gender, state.profile.category, state.profile.lovot, state.profile.sota,
+    state.profile.lovotContact, state.profile.sotaContact];
+  for(var pj=0;pj<10;pj++) row.push(pers[pj]||"");
+  row.push(persScore(1,6), persScore(7,2), persScore(3,8), persScore(4,9), persScore(5,10));
+  row.push(state.videoVersion, state.orderGroup, state.order.join("-"));
+  [1,2,3,4,5,6,7,8,9].forEach(function(c){ row.push(state.order.indexOf(c)+1); });
+  row.push(state.preRobot.robot ? state.preRobot.robot.toLowerCase() : "",
+    state.preRobot.impression||"",
+    (state.preRobot.items||[])[0]||"", (state.preRobot.items||[])[1]||"", (state.preRobot.items||[])[2]||"");
+  [1,2,3,4,5,6,7,8,9].forEach(function(c){
+    var a = state.answers[c] || {ease:[],empathyDir:"",empathyDegree:"",empathyReason:"",obs:[],free:"",watched:false};
+    var tr = state.tracking[c] || {play:0,replay:0,pause:0,seek:0,ended:0,watchSec:0,mouse:[]};
+    var ms = mouseSummary(tr);
+    if(c===9) row.push("none");
+    for(var j=0;j<3;j++) row.push(a.ease[j]||"");
+    row.push(a.empathyDir||"");
+    row.push(a.empathyDegree||"");
+    row.push(a.empathyReason||"");
+    for(var k=0;k<OBS_ITEMS.length;k++) row.push((a.obs||[])[k]||"");
+    row.push(a.free||"");
+    row.push(a.watched ? 1 : 0);
+    row.push(tr.play); row.push(tr.replay); row.push(tr.pause); row.push(tr.seek); row.push(tr.ended);
+    row.push(Math.round(tr.watchSec*10)/10);
+    row.push(ms.n); row.push(ms.meanX); row.push(ms.meanY);
+    row.push(ms.left); row.push(ms.center); row.push(ms.right);
+  });
+  var glPre = state.gsPreAnswers.lovot || [], gsoPre = state.gsPreAnswers.sota || [];
+  for(var m=0;m<24;m++) row.push(glPre[m]||"");
+  for(var n=0;n<24;n++) row.push(gsoPre[n]||"");
+  var glPost = state.gsPostAnswers.lovot || [], gsoPost = state.gsPostAnswers.sota || [];
+  for(var m2=0;m2<24;m2++) row.push(glPost[m2]||"");
+  for(var n2=0;n2<24;n2++) row.push(gsoPost[n2]||"");
+  row.push(state.finalFree.lovot||"");
+  row.push(state.finalFree.sota||"");
+  row.push(state.finalFree.difference||"");
+  row.push(state.preRobot2.robot ? state.preRobot2.robot.toLowerCase() : "",
+    state.preRobot2.impression||"",
+    (state.preRobot2.items||[])[0]||"", (state.preRobot2.items||[])[1]||"", (state.preRobot2.items||[])[2]||"");
+  return { head:head, row:row };
+}
+function buildMouseCsv(){
+  var head = ["participant_code","cond_id","robot","presentation_position","t_ms","video_time_sec","x","y"];
+  var lines = [head.map(csvCell).join(",")];
+  [1,2,3,4,5,6,7,8,9].forEach(function(c){
+    var tr = state.tracking[c];
+    if(!tr || !tr.mouse.length) return;
+    var robot = condById(c).robot;
+    var pos = state.order.indexOf(c)+1;
+    tr.mouse.forEach(function(p){
+      lines.push([state.code, c, robot, pos, p[0], p[1], p[2], p[3]].map(csvCell).join(","));
+    });
+  });
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+function download(name, text, mime){
+  var blob = new Blob([text], {type:(mime||"text/csv")+";charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+}
+/* 完了画面では回答を送信するのみ（CSVダウンロードや提出ページへの
+   ボタンは置かない）。送信に使うマウス軌跡CSVを完了時点で用意しておく。 */
+function prepareSubmitData(){
+  state.mouseCsvText = buildMouseCsv();
+}
+
+/* ================= Googleスプレッドシートへの送信 =================
+   完了画面に「回答を送信する」ボタンを表示する。
+   送信が完了した後は、前の画面に戻って回答を修正することはできない。 */
+function setSubmitStatus(text, kind){
+  var el = $("submitStatus");
+  el.textContent = text;
+  el.className = "submit-status" + (kind ? " " + kind : "");
+}
+function applySubmitEndpointUi(){
+  if(!SUBMIT_ENDPOINT_URL) return;
+  $("btnSubmitAnswers").classList.remove("hidden");
+}
+/* 送信方法について：
+   公開ページの実行環境では、外部へのfetch（connect-src）が
+   ブロックされることがあり、その場合はfetchが即座に失敗して
+   回答が届かない。そこで次の順に試す。
+   1) fetchでPOSTし、{"ok":true} の応答を確認する
+   2) 失敗したら、隠しiframeへフォーム送信（text/plain）する。
+      フォーム送信はページ遷移として扱われるため、fetchが
+      ブロックされる環境でも届くことがある。応答ページが
+      読み込まれたこと（クロスオリジンになったこと）で完了とみなす
+   3) それでも確認できない場合は「別タブを開いて送信する」
+      ボタンを表示し、参加者自身に別タブで送信してもらう
+   受け取り側（Apps Script）は本文のJSONをそのまま読むため、
+   フォーム送信では入力欄の name にJSON本体を入れ、末尾に
+   "_pad":"=" が付く形にして本文全体が正しいJSONになるようにする。 */
+function buildSubmitPayload(){
+  var data = buildCsvData();
+  return {
+    participant_code: state.code,
+    headers: data.head,
+    row: data.row,
+    mouse_csv: state.mouseCsvText || buildMouseCsv()
+  };
+}
+function submitViaFetch(payload){
+  return new Promise(function(resolve){
+    var ctrl = (window.AbortController) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 120000) : null;
+    function done(ok){ if(timer) clearTimeout(timer); resolve(ok); }
+    fetch(SUBMIT_ENDPOINT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function(text){
+      var parsed = null;
+      try{ parsed = JSON.parse(text); }catch(e){ parsed = null; }
+      done(!!(parsed && parsed.ok === true));
+    }).catch(function(){ done(false); });
+  });
+}
+var awaitingFormSubmit = null; /* {resolve, timer} */
+$("submitFrame").addEventListener("load", function(){
+  if(!awaitingFormSubmit) return;
+  /* 応答ページ（別オリジン）が読み込まれると contentDocument は
+     読めなくなる。about:blank のままならまだ遷移していない */
+  var doc = null;
+  try{ doc = $("submitFrame").contentDocument; }catch(e){ doc = null; }
+  if(doc && doc.URL === "about:blank") return;
+  var w = awaitingFormSubmit; awaitingFormSubmit = null;
+  clearTimeout(w.timer);
+  w.resolve(!doc);
+});
+function postFormTo(payload, target){
+  var form = $("submitForm"), input = $("submitFormInput");
+  var json = JSON.stringify(payload);
+  input.name = json.slice(0, -1) + ',"_pad":"';
+  input.value = '"}';
+  form.action = SUBMIT_ENDPOINT_URL;
+  form.target = target;
+  form.submit();
+}
+function submitViaForm(payload){
+  return new Promise(function(resolve){
+    var timer = setTimeout(function(){
+      awaitingFormSubmit = null;
+      resolve(false);
+    }, 90000);
+    awaitingFormSubmit = { resolve:resolve, timer:timer };
+    try{ postFormTo(payload, "submitFrame"); }
+    catch(e){
+      clearTimeout(timer); awaitingFormSubmit = null; resolve(false);
+    }
+  });
+}
+function setBackDoneLocked(locked){
+  var back = $("btnBackDone");
+  back.disabled = locked;
+  back.classList.toggle("hidden", locked);
+}
+function markSubmitted(){
+  submitted = true;
+  var btn = $("btnSubmitAnswers");
+  btn.disabled = true;
+  btn.textContent = "送信済み";
+  $("btnSubmitAltTab").classList.add("hidden");
+  setBackDoneLocked(true); /* 送信後は前の画面に戻って回答を修正できない */
+  setSubmitStatus("回答を送信しました。ご協力ありがとうございました。この画面を閉じて終了してください。", "ok");
+}
+$("btnSubmitAnswers").addEventListener("click", function(){
+  if(!SUBMIT_ENDPOINT_URL || submitting || submitted) return;
+  var btn = $("btnSubmitAnswers");
+  var payload = buildSubmitPayload();
+  submitting = true;
+  btn.disabled = true;
+  btn.textContent = "送信中…";
+  setBackDoneLocked(true); /* 送信中は前の画面に戻れない */
+  $("btnSubmitAltTab").classList.add("hidden");
+  setSubmitStatus("回答を送信しています。そのままお待ちください。画面を閉じないでください（1分ほどかかることがあります）。", "");
+  submitViaFetch(payload).then(function(ok){
+    if(ok){ submitting = false; markSubmitted(); return; }
+    setSubmitStatus("送信方法を切り替えて再送しています。そのままお待ちください。画面を閉じないでください（1分ほどかかることがあります）。", "");
+    return submitViaForm(payload).then(function(ok2){
+      submitting = false;
+      if(ok2){ markSubmitted(); return; }
+      btn.disabled = false;
+      btn.textContent = "回答を送信する";
+      if(!altTabOpened) setBackDoneLocked(false); /* 別タブ送信後は戻って修正できない */
+      $("btnSubmitAltTab").classList.remove("hidden");
+      setSubmitStatus("送信を確認できませんでした。通信環境をご確認のうえ、もう一度「回答を送信する」を押してください。それでも送信できない場合は、「別タブを開いて送信する」ボタンを押してください（別タブが開き、送信が完了すると {\"ok\":true} と表示されます）。", "ng");
+    });
+  });
+});
+$("btnSubmitAltTab").addEventListener("click", function(){
+  if(!SUBMIT_ENDPOINT_URL || submitted) return;
+  altTabOpened = true;
+  setBackDoneLocked(true); /* 別タブで送信した後は、前の画面に戻って回答を修正できない */
+  postFormTo(buildSubmitPayload(), "_blank");
+  setSubmitStatus("別タブを開きました。別タブに {\"ok\":true} と表示されれば送信完了です。そのタブを閉じて、この画面も閉じて終了してください。表示されない場合は、少し待ってからもう一度「別タブを開いて送信する」を押してください。", "");
+});
+
+/* ================= researcher: video sources ================= */
+(function(){
+  var box=$("srcInputs"), html="";
+  CONDITIONS.forEach(function(c){
+    html += '<div class="src-row"><label for="src'+c.id+'">条件'+c.id+'（'+c.robot+'）の映像</label>' +
+      '<input id="src'+c.id+'" type="text" placeholder="標準：'+c.src+'（mp4のパス または YouTubeのURL）" /></div>';
+  });
+  box.innerHTML = html;
+  $("btnApplySrc").addEventListener("click", function(){
+    state.srcOverride={};
+    CONDITIONS.forEach(function(c){
+      var v=$("src"+c.id).value.trim(); if(v) state.srcOverride[c.id]=v;
+    });
+    $("mergeStatus").textContent="プレビュー用の映像設定を反映しました（このセッション内のみ）。開始画面から実験を進めて確認できます。";
+  });
+  $("btnResetSrc").addEventListener("click", function(){
+    state.srcOverride={};
+    CONDITIONS.forEach(function(c){ $("src"+c.id).value=""; });
+    $("mergeStatus").textContent="映像設定を標準に戻しました。";
+  });
+})();
+
+/* ================= researcher: CSV merge ================= */
+function parseCsv(text){
+  text = text.replace(/^﻿/, "");
+  var rows=[], row=[], cur="", inQ=false, i, ch;
+  for(i=0;i<text.length;i++){
+    ch=text[i];
+    if(inQ){
+      if(ch==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else inQ=false; }
+      else cur+=ch;
+    } else {
+      if(ch==='"') inQ=true;
+      else if(ch===','){ row.push(cur); cur=""; }
+      else if(ch==='\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(ch==='\r'){ /* skip */ }
+      else cur+=ch;
+    }
+  }
+  if(cur!=="" || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.length>1 || (r.length===1 && r[0]!==""); });
+}
+$("btnMerge").addEventListener("click", function(){
+  var files = $("mergeFiles").files;
+  if(!files || !files.length){ $("mergeStatus").textContent="CSVファイルを選択してください。"; return; }
+  var parsed=[], done=0, bad=0;
+  Array.prototype.forEach.call(files, function(f){
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var rows=parseCsv(String(reader.result));
+        if(rows.length<2) { bad++; }
+        else parsed.push({ header:rows[0], rows:rows.slice(1) });
+      }catch(e){ bad++; }
+      done++;
+      if(done===files.length){
+        if(!parsed.length){ $("mergeStatus").textContent="読み取れる回答データがありませんでした。"; return; }
+        /* 列名でそろえて結合する（列構成の異なるCSVが混ざっても列がずれないように） */
+        var union=[];
+        parsed.forEach(function(p){ p.header.forEach(function(h){ if(union.indexOf(h)<0) union.push(h); }); });
+        var all=[];
+        parsed.forEach(function(p){
+          p.rows.forEach(function(r){
+            var rec={};
+            p.header.forEach(function(h, idx){ rec[h]=r[idx]; });
+            all.push(union.map(function(h){ return (rec[h]===undefined ? "" : rec[h]); }));
+          });
+        });
+        var out="﻿"+union.map(csvCell).join(",")+"\r\n"+all.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n")+"\r\n";
+        download("lovot_eval_merged.csv", out);
+        $("mergeStatus").textContent = files.length+"ファイルから "+all.length+" 件の回答を統合しました"+(bad? "（読み取れなかったファイル "+bad+" 件）":"")+"。";
+      }
+    };
+    reader.readAsText(f);
+  });
+});
+
+/* ================= 前の画面に戻るボタン ================= */
+["btnBackProfile","btnBackTrial","btnBackExpect","btnBackGs"].forEach(function(id){
+  $(id).addEventListener("click", goBack);
+});
+$("btnBackDone").addEventListener("click", function(){
+  if(submitted || submitting || altTabOpened) return;
+  goBack();
+});
+
+/* ================= leave guard ================= */
+window.addEventListener("beforeunload", function(e){
+  if((started && !finished) || submitting){ e.preventDefault(); e.returnValue=""; }
+});
+
+/* 研究者向けパネルは URL 末尾に #researcher がある場合のみ表示（参加者の盲検を保つため） */
+if(window.location.hash === "#researcher"){ $("researcherPanel").classList.remove("hidden"); }
+
+applySubmitEndpointUi();
+setProgress("説明と同意", 4);
+</script>
+</body>
+</html>
